@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esther Nduribe | Cloud Engineering Portfolio</title>
+  <meta name="description" content="Esther Nduribe, final-year Cloud Computing student at TU Dublin. Projects, experience, skills and contact details.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Caveat:wght@500&family=Instrument+Serif:ital@1&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 (official CDN), then my own styles on top -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- Scripts load with defer: they download straight away but run in order once the HTML is ready -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <!-- Apply the saved light/dark theme before the page paints (avoids a flash) -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    } catch (e) { /* storage blocked: keep the default light theme */ }
+  </script>
+</head>
+
+<!-- data-bs-spy turns on Bootstrap Scrollspy: it marks the nav link for the section on screen -->
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== NAVBAR (Bootstrap navbar + collapse) ===== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand" href="#top">ESTHER<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+              aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle-dot" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="btn btn-brand btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#contactModal">Get in touch</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <header id="top" class="hero">
+
+      <!-- slow rotating badge (decorative) -->
+      <div class="hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="badgePath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <circle cx="50" cy="50" r="48" stroke-width="1"/>
+          <text><textPath href="#badgePath">OPEN TO GRADUATE ROLES · 2027 ·</textPath></text>
+        </svg>
+      </div>
+
+      <!-- the giant word is decorative; the real name is the h1 below -->
+      <p class="hero-name" aria-hidden="true">ESTHER</p>
+
+      <!-- Bootstrap grid: copy | photo | quick facts on desktop; photo first on phones -->
+      <div class="container-fluid hero-grid">
+        <div class="row align-items-end g-0">
+
+          <div class="col-12 col-lg-6 order-1 order-lg-2 hero-stage">
+            <div class="hero-circle" aria-hidden="true"></div>
+            <picture>
+              <source srcset="assets/img/esther-cutout.webp" type="image/webp">
+              <img class="hero-photo" src="assets/img/esther-cutout.png" width="900" height="900"
+                   alt="Portrait of Esther Nduribe">
+            </picture>
+          </div>
+
+          <div class="col-12 col-lg-3 order-2 order-lg-1 hero-side">
+            <h1 class="hero-surname"><span class="visually-hidden">Esther </span>NDURIBE</h1>
+            <p class="hero-role">cloud engineering</p>
+            <p class="hero-intro">Final-year Cloud Computing student at TU Dublin. I like my systems secure, my code tidy and my designs bold.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="btn btn-brand" href="#projects">View my work</a>
+              <button class="btn btn-outline-brand" type="button" data-bs-toggle="modal" data-bs-target="#contactModal">Get in touch</button>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-3 order-3 hero-side">
+            <ul class="callouts" aria-label="Quick facts">
+              <li>BTech Networking, Merit</li>
+              <li>400+ support tickets resolved</li>
+              <li>AWS · OpenTofu · Linux</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== SKILLS MARQUEE (decorative, the full list is in Skills) ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AWS</span><span class="dot">●</span><span>OPENTOFU</span><span class="dot">●</span><span><em>networking</em></span><span class="dot">●</span><span>PYTHON</span><span class="dot">●</span><span>LINUX</span><span class="dot">●</span><span>SECURITY</span><span class="dot">●</span><span>MICROSOFT 365</span><span class="dot">●</span>
+        <span>AWS</span><span class="dot">●</span><span>OPENTOFU</span><span class="dot">●</span><span><em>networking</em></span><span class="dot">●</span><span>PYTHON</span><span class="dot">●</span><span>LINUX</span><span class="dot">●</span><span>SECURITY</span><span class="dot">●</span><span>MICROSOFT 365</span><span class="dot">●</span>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="band">
+      <div class="container">
+        <h2 class="section-title">ABOUT <em>me</em></h2>
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="lead-text">I'm Esther, a final-year Cloud Computing student at TU Dublin with a background in networking.</p>
+            <p>I've always been a creative person, whether that's fashion, music or design, and engineering turned out to be where that creativity fits best. Designing a system is a lot like designing anything else: it has to work, it has to make sense to the people using it, and it should be built with care.</p>
+            <p>Six months on an enterprise service desk showed me what happens when infrastructure isn't built well, and that's the part I want to fix. I'm looking for a graduate role in cloud engineering.</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-collage">
+              <!-- retro laptop with a terminal (pure CSS) -->
+              <figure class="laptop" aria-label="Terminal showing a successful OpenTofu plan">
+                <div class="laptop-screen">
+                  <p><span class="prompt">$</span> whoami</p>
+                  <p class="out">esther: cloud computing, tu dublin</p>
+                  <p><span class="prompt">$</span> tofu plan -var region=eu-west-1</p>
+                  <p class="out ok">checkov: 81 passed, 0 failed</p>
+                  <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+                </div>
+                <div class="laptop-base"></div>
+              </figure>
+              <!-- clipped lined-paper note -->
+              <aside class="note" aria-label="Quick facts">
+                <span class="note-clip" aria-hidden="true"></span>
+                <p class="note-title">quick facts</p>
+                <ul>
+                  <li>Based in Dublin</li>
+                  <li>400+ tickets resolved on placement</li>
+                  <li>BTech Networking, Merit</li>
+                  <li>CCNA and AWS Cloud Practitioner in progress</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education" class="band band--tint">
+      <div class="container">
+        <h2 class="section-title">EDUCATION <em>so far</em></h2>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <article class="card edu-card h-100"><div class="card-body">
+              <p class="mono-label">2026 – 2027 · current</p>
+              <h3 class="card-title">BSc (Hons) Cloud Computing</h3>
+              <p class="mb-2">TU Dublin · Level 8</p>
+              <p class="small text-muted-brand mb-0">Private Cloud Architecture, Data Visualisation, Ethics and IT Governance, Final Year Project</p>
+            </div></article>
+          </div>
+          <div class="col-md-4">
+            <article class="card edu-card edu-card--red h-100"><div class="card-body">
+              <p class="mono-label">2024 – 2026</p>
+              <h3 class="card-title">BTech Networking Technologies</h3>
+              <p class="mb-2">TU Dublin · Level 7</p>
+              <p class="award mb-0">Merit Grade 2</p>
+            </div></article>
+          </div>
+          <div class="col-md-4">
+            <article class="card edu-card h-100"><div class="card-body">
+              <p class="mono-label">2023 – 2024</p>
+              <h3 class="card-title">QQI Level 6 Software Development</h3>
+              <p class="mb-0">Rathmines College</p>
+            </div></article>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <h3 class="sub-title">The trend</h3>
+            <p>My average went up from Year 2 to my award year, with two A grades in Year 3.</p>
+            <!-- Chart.js draws the grades chart into this canvas (main.js) -->
+            <div class="chart-box">
+              <canvas id="gradesChart" role="img" aria-label="Line chart: average grade rose from 52 percent in Year 2 to about 60 percent in Year 3"></canvas>
+            </div>
+            <p class="small text-muted-brand mt-2" id="gradesNote"></p>
+          </div>
+          <div class="col-lg-7">
+            <h3 class="sub-title">Module grades</h3>
+            <!-- Bootstrap accordion, built from GRADES in data.js -->
+            <div class="accordion brand-accordion" id="gradesAccordion"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- checkerboard divider -->
+    <div class="checker" aria-hidden="true"></div>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="band">
+      <div class="container">
+        <h2 class="section-title">PROJECTS <em>I've built</em></h2>
+
+        <!-- Filter + search (main.js) -->
+        <div class="project-tools">
+          <div class="filter-group" role="group" aria-label="Filter projects by category" id="projectFilters"></div>
+          <div class="search-wrap">
+            <label for="projectSearch" class="visually-hidden">Search projects</label>
+            <input type="search" id="projectSearch" class="form-control brand-input" placeholder="Search: AWS, Python, IoT…">
+          </div>
+        </div>
+        <p class="mono-label mb-3" id="projectCount" aria-live="polite"></p>
+
+        <div class="row g-4" id="projectGrid"></div>
+        <div class="empty-state d-none" id="projectEmpty">
+          <p class="mb-2">No projects match that search.</p>
+          <button class="btn btn-outline-brand btn-sm" type="button" id="clearFilters">Show all projects</button>
+        </div>
+
+        <!-- Live from GitHub (main.js fetches the GitHub API) -->
+        <div class="github-block">
+          <h3 class="sub-title">Latest on <em>GitHub</em></h3>
+          <p class="text-muted-brand">Pulled live from my GitHub account each time the page loads.</p>
+          <div class="row g-3" id="repoGrid">
+            <div class="col-12"><p class="mono-label">Loading repositories…</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE (dark band) ===== -->
+    <section id="experience" class="band band--ink">
+      <div class="container">
+        <h2 class="section-title">EXPERIENCE <em>at work</em></h2>
+        <div id="experienceList"></div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS + ACHIEVEMENTS ===== -->
+    <section id="skills" class="band">
+      <div class="container">
+        <h2 class="section-title">SKILLS <em>& wins</em></h2>
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-7">
+            <!-- Bootstrap nav-pills tabs -->
+            <ul class="nav nav-pills brand-pills mb-4" id="skillTabs" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-cloud" data-bs-toggle="pill" data-bs-target="#pane-cloud" type="button" role="tab" aria-controls="pane-cloud" aria-selected="true">Cloud</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" id="tab-net" data-bs-toggle="pill" data-bs-target="#pane-net" type="button" role="tab" aria-controls="pane-net" aria-selected="false">Networking</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" id="tab-sec" data-bs-toggle="pill" data-bs-target="#pane-sec" type="button" role="tab" aria-controls="pane-sec" aria-selected="false">Security</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" id="tab-sys" data-bs-toggle="pill" data-bs-target="#pane-sys" type="button" role="tab" aria-controls="pane-sys" aria-selected="false">Systems</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" id="tab-code" data-bs-toggle="pill" data-bs-target="#pane-code" type="button" role="tab" aria-controls="pane-code" aria-selected="false">Code</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="pane-cloud" role="tabpanel" aria-labelledby="tab-cloud" tabindex="0">
+                <div class="skill-tags"><span>AWS (S3, CloudTrail, IAM)</span><span>OpenTofu / IaC</span><span>GitHub Actions</span><span>Google Cloud</span><span>VirtualBox</span><span>Azure (coursework)</span></div>
+              </div>
+              <div class="tab-pane fade" id="pane-net" role="tabpanel" aria-labelledby="tab-net" tabindex="0">
+                <div class="skill-tags"><span>TCP/IP</span><span>OSPF</span><span>Routing & switching</span><span>VLANs</span><span>Wireless (CCNA)</span><span>Storage: TrueNAS, OpenFiler</span></div>
+              </div>
+              <div class="tab-pane fade" id="pane-sec" role="tabpanel" aria-labelledby="tab-sec" tabindex="0">
+                <div class="skill-tags"><span>Checkov</span><span>Prowler</span><span>pfSense</span><span>Kali Linux</span><span>Lab penetration testing</span><span>Microsoft Defender</span></div>
+              </div>
+              <div class="tab-pane fade" id="pane-sys" role="tabpanel" aria-labelledby="tab-sys" tabindex="0">
+                <div class="skill-tags"><span>Entra ID</span><span>Active Directory</span><span>Intune</span><span>Exchange</span><span>SharePoint</span><span>Microsoft 365</span><span>Linux</span></div>
+              </div>
+              <div class="tab-pane fade" id="pane-code" role="tabpanel" aria-labelledby="tab-code" tabindex="0">
+                <div class="skill-tags"><span>Python</span><span>Bash</span><span>JavaScript</span><span>HTML / CSS</span><span>PHP</span><span>C / C++</span><span>SQL</span><span>Git</span><span>Tableau</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="sub-title">Achievements</h3>
+            <!-- Bootstrap list group -->
+            <ul class="list-group brand-list">
+              <li class="list-group-item"><strong>BTech with Merit</strong><span>TU Dublin, 2026</span></li>
+              <li class="list-group-item"><strong>81 / 81 security checks passed</strong><span>AWS EU Baseline, open source</span></li>
+              <li class="list-group-item"><strong>400+ tickets resolved</strong><span>Above the weekly target on placement</span></li>
+              <li class="list-group-item"><strong>Phishing campaign data</strong><span>Logged responses for a client's live test</span></li>
+              <li class="list-group-item"><strong>Certifications in progress</strong>
+                <span>
+                  <span class="badge brand-badge" data-bs-toggle="tooltip" data-bs-title="Cisco Certified Network Associate">CCNA</span>
+                  <span class="badge brand-badge" data-bs-toggle="tooltip" data-bs-title="AWS Certified Cloud Practitioner">AWS CCP</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="band band--tint">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-7">
+            <h2 class="contact-title">LET'S <em>work</em><br>TOGETHER</h2>
+            <p class="lead-text">I'm open to graduate roles in cloud engineering. If you'd like to chat, get in touch.</p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="mono-label">email</span>
+                <span class="contact-value">esthernduribe@gmail.com</span>
+                <button class="btn btn-outline-brand btn-sm copy-btn" type="button" data-copy="esthernduribe@gmail.com">Copy</button>
+              </li>
+              <li><span class="mono-label">linkedin</span><a class="contact-value" href="https://www.linkedin.com/in/esther-nduribe-979069283" target="_blank" rel="noopener">in/esther-nduribe</a></li>
+              <li><span class="mono-label">github</span><a class="contact-value" href="https://github.com/esthernduribe" target="_blank" rel="noopener">github.com/esthernduribe</a></li>
+              <li><span class="mono-label">location</span><span class="contact-value">Dublin, Ireland</span></li>
+            </ul>
+
+            <!-- Contact form: Bootstrap form controls + validation styles, my own submit handler (main.js) -->
+            <form id="contactForm" class="contact-form needs-validation" novalidate>
+              <p class="small text-muted-brand">Fields marked <span class="req">*</span> are required.</p>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="cfName" class="form-label">Your name <span class="req">*</span></label>
+                  <input id="cfName" name="fullName" type="text" class="form-control brand-input" required minlength="2" autocomplete="name">
+                  <div class="invalid-feedback">Enter at least 2 characters.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="cfEmail" class="form-label">Your email <span class="req">*</span></label>
+                  <input id="cfEmail" name="email" type="email" class="form-control brand-input" required autocomplete="email" placeholder="name@company.com">
+                  <div class="invalid-feedback">Enter an email like name@company.com.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfSubject" class="form-label">What's it about? <span class="req">*</span></label>
+                  <select id="cfSubject" name="subject" class="form-select brand-input" required>
+                    <option value="" selected disabled>Choose one</option>
+                    <option>Graduate role</option>
+                    <option>Internship or placement</option>
+                    <option>A project of mine</option>
+                    <option>Something else</option>
+                  </select>
+                  <div class="invalid-feedback">Pick the option that fits best.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfMsg" class="form-label">Message <span class="req">*</span></label>
+                  <textarea id="cfMsg" name="message" rows="4" class="form-control brand-input" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Write at least 10 characters.</div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-brand" type="submit">Write the email</button>
+                  <p class="small text-muted-brand mt-2 mb-0">This opens your email app with the message ready. Nothing is sent until you press send there.</p>
+                </div>
+              </div>
+            </form>
+            <div id="formSuccess" class="alert brand-alert d-none mt-4" role="status" tabindex="-1"></div>
+          </div>
+          <div class="col-lg-5">
+            <!-- photo-booth strip -->
+            <div class="booth" aria-label="Photo booth strip of Esther">
+              <img src="assets/img/booth-1.webp" width="360" height="480" alt="Esther, portrait" loading="lazy">
+              <img src="assets/img/booth-2.webp" width="360" height="480" alt="Esther, close-up" loading="lazy">
+              <img src="assets/img/booth-3.webp" width="360" height="480" alt="Esther, eyes detail" loading="lazy">
+              <img src="assets/img/booth-4.webp" width="360" height="480" alt="Esther, pearl necklace detail" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOBBIES (last, as the brief suggests) ===== -->
+    <section id="hobbies" class="band">
+      <div class="container">
+        <h2 class="section-title">OFF <em>the clock</em></h2>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3"><article class="card hobby-card h-100"><div class="card-body"><span class="hobby-no">01</span><h3 class="card-title">Electric guitar</h3><p class="card-text">Learning slowly, a little every day. Good practice for patience.</p></div></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="card hobby-card hobby-card--red h-100"><div class="card-body"><span class="hobby-no">02</span><h3 class="card-title">Fashion</h3><p class="card-text">I've always loved how clothes tell a story about the person wearing them.</p></div></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="card hobby-card h-100"><div class="card-body"><span class="hobby-no">03</span><h3 class="card-title">Graphic design</h3><p class="card-text">I design for fun, and it shapes how I think about layout and user experience, including this site.</p></div></article></div>
+          <div class="col-sm-6 col-lg-3"><article class="card hobby-card hobby-card--heart h-100"><div class="card-body"><span class="hobby-no">04</span><h3 class="card-title">Portuguese</h3><p class="card-text">I took lessons in Dublin. Not fluent yet, but I loved it and plan to pick it back up.</p></div></article></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="mb-0">Designed and built by Esther Nduribe, 2026. Bootstrap 5, vanilla JavaScript, hosted on GitHub Pages.</p>
+      <a href="#top" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===== PROJECT DETAILS MODAL (filled in by main.js) ===== -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content brand-modal">
+        <div class="modal-header">
+          <div>
+            <p class="mono-label mb-1" id="projectModalMeta"></p>
+            <h2 class="modal-title" id="projectModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="projectModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST (feedback after copying the email) ===== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="copyToast" class="toast brand-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body">Email copied to your clipboard.</div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT MODAL (Bootstrap modal, required by the brief) ===== -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content brand-modal">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="contactModalTitle" style="font-family:var(--f-display)">LET'S <em style="font-family:var(--f-accent);color:var(--red);font-weight:400">talk</em></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2"><strong>Email:</strong> esthernduribe@gmail.com <button class="btn btn-outline-brand btn-sm ms-2 copy-btn" type="button" data-copy="esthernduribe@gmail.com">Copy</button></p>
+          <p class="mb-2"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/esther-nduribe-979069283" target="_blank" rel="noopener">esther-nduribe</a></p>
+          <p class="mb-0"><strong>GitHub:</strong> <a href="https://github.com/esthernduribe" target="_blank" rel="noopener">esthernduribe</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
