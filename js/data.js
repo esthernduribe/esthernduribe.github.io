@@ -1,11 +1,13 @@
-/* =========================================================
-   Site content as data.
-   The page reads these arrays and builds the projects, grades
-   and experience sections with JavaScript (see main.js).
-   Kept in a .js file (not .json) so the site also works when
-   index.html is opened straight from a folder, with no server.
-   To add a project, add an object to PROJECTS.
-   ========================================================= */
+/*
+  data.js - all my content in one place
+  main.js reads these three lists and builds the projects, grades and
+  experience sections from them, so I never have to touch the HTML to update them.
+
+  It's a .js file instead of .json on purpose: fetching a .json file needs a
+  server, but this way the site still works if you just double-click index.html
+
+  to add a new project, copy one of the objects in PROJECTS and change the details
+*/
 
 const PROJECTS = [
   {
@@ -13,6 +15,7 @@ const PROJECTS = [
     "title": "AWS EU Baseline",
     "featured": true,
     "year": "2026",
+    "level": "Personal",
     "context": "Personal open-source project",
     "categories": [
       "cloud",
@@ -33,13 +36,29 @@ const PROJECTS = [
     ],
     "links": {
       "github": "https://github.com/esthernduribe/aws-eu-baseline"
-    }
+    },
+    "images": [],
+    "figures": [
+      {
+        "value": "81/81",
+        "label": "Checkov checks passed"
+      },
+      {
+        "value": "8",
+        "label": "Prowler findings fixed"
+      },
+      {
+        "value": "EU",
+        "label": "regions only, mapped to GDPR Art. 32"
+      }
+    ]
   },
   {
     "id": "rfid-attendance",
     "title": "RFID Attendance Cloud Monitor",
     "featured": false,
     "year": "2026",
+    "level": "Year 3",
     "context": "Year 3 team project (3 people), BTech Networking Technologies",
     "categories": [
       "iot",
@@ -59,14 +78,21 @@ const PROJECTS = [
       "Google Apps Script",
       "Google Sheets"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/rfid.webp",
+        "alt": "Breadboard with an ESP32, OLED display, RFID reader and buzzer wired together"
+      }
+    ]
   },
   {
     "id": "network-security-lab",
     "title": "Virtual Network Security Lab",
     "featured": false,
     "year": "2026",
-    "context": "Private Cloud Architecture, BSc Cloud Computing",
+    "level": "Year 4",
+    "context": "Private Cloud Architecture (Year 4, BSc Cloud Computing)",
     "categories": [
       "networking",
       "security"
@@ -82,14 +108,25 @@ const PROJECTS = [
       "Kali Linux",
       "Metasploitable 2"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/lab-nmap.webp",
+        "alt": "Nmap scan from Kali Linux finding the open services on the Metasploitable 2 target"
+      },
+      {
+        "src": "assets/img/projects/lab-pfsense.webp",
+        "alt": "pfSense firewall console running in VirtualBox"
+      }
+    ]
   },
   {
     "id": "storage-comparison",
     "title": "Private Cloud Storage: OpenFiler vs TrueNAS",
     "featured": false,
     "year": "2026",
-    "context": "Private Cloud Architecture, BSc Cloud Computing",
+    "level": "Year 4",
+    "context": "Private Cloud Architecture (Year 4, BSc Cloud Computing)",
     "categories": [
       "cloud",
       "networking"
@@ -104,14 +141,25 @@ const PROJECTS = [
       "OpenFiler",
       "VirtualBox"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/truenas.webp",
+        "alt": "TrueNAS dashboard in my virtual lab"
+      },
+      {
+        "src": "assets/img/projects/openfiler.webp",
+        "alt": "OpenFiler volume group with an XFS share and an iSCSI volume"
+      }
+    ]
   },
   {
     "id": "hm-dashboard",
     "title": "H&M Retail Sales Dashboard",
     "featured": false,
     "year": "2026",
-    "context": "Data Visualisation, BSc Cloud Computing",
+    "level": "Year 4",
+    "context": "Data Visualisation (Year 4, BSc Cloud Computing)",
     "categories": [
       "data"
     ],
@@ -125,14 +173,21 @@ const PROJECTS = [
       "Python",
       "pandas"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/hm-dashboard.webp",
+        "alt": "Tableau dashboard showing H&M sales by age band, by week and by product group"
+      }
+    ]
   },
   {
     "id": "bash-labs",
     "title": "Bash Automation Labs",
     "featured": false,
     "year": "2026",
-    "context": "BSc Cloud Computing",
+    "level": "Year 4",
+    "context": "Year 4, BSc Cloud Computing",
     "categories": [
       "cloud"
     ],
@@ -149,13 +204,15 @@ const PROJECTS = [
     ],
     "links": {
       "github": "https://github.com/esthernduribe/EPA-2026-2027"
-    }
+    },
+    "images": []
   },
   {
     "id": "latte-bar",
     "title": "Latte Bar Café Website",
     "featured": false,
     "year": "2025",
+    "level": "Year 2",
     "context": "Year 2 pair project, Server-side Web Development",
     "categories": [
       "web"
@@ -175,13 +232,24 @@ const PROJECTS = [
       "Sessions"
     ],
     "links": {},
-    "role": "I wrote the code (the HTML, CSS, JavaScript and PHP), and my teammate produced the sitemap and the report."
+    "role": "I wrote the code (the HTML, CSS, JavaScript and PHP), and my teammate produced the sitemap and the report.",
+    "images": [
+      {
+        "src": "assets/img/projects/latte-home.webp",
+        "alt": "Latte Bar website home page"
+      },
+      {
+        "src": "assets/img/projects/latte-menu.webp",
+        "alt": "Latte Bar menu page with drinks and prices"
+      }
+    ]
   },
   {
     "id": "rtc-clock",
     "title": "Real-Time Clock on Seven-Segment Displays",
     "featured": false,
     "year": "2025",
+    "level": "Year 2",
     "context": "Year 2 individual project, Microcontrollers & Electronics",
     "categories": [
       "iot"
@@ -199,21 +267,32 @@ const PROJECTS = [
       "Proteus",
       "Interrupts"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/rtc-board.webp",
+        "alt": "PIC development board showing the time on red seven-segment displays"
+      },
+      {
+        "src": "assets/img/projects/rtc-sim.webp",
+        "alt": "Proteus simulation of the clock circuit showing 00:59"
+      }
+    ]
   },
   {
     "id": "portfolio",
     "title": "This Portfolio",
     "featured": false,
     "year": "2026",
-    "context": "Data Visualisation, BSc Cloud Computing",
+    "level": "Year 4",
+    "context": "Data Visualisation (Year 4, BSc Cloud Computing)",
     "categories": [
       "web"
     ],
-    "summary": "Designed mobile-first and hand-built with Bootstrap 5 and vanilla JavaScript. Projects, grades and experience are stored as data and built on the page with JavaScript, so they're easy to update.",
+    "summary": "The site you're on. I built it mobile first with Bootstrap 5 and plain JavaScript. The projects, grades and experience are stored as data, and JavaScript builds them on the page, so adding a new project is quick.",
     "highlights": [
-      "Project filter, grades chart, live GitHub feed and a light/dark theme",
-      "Accessible, responsive and tested with Lighthouse"
+      "Project filter and search, a grades chart, a live GitHub feed and a dark mode",
+      "Works on phones, tablets and desktops, and with just a keyboard"
     ],
     "stack": [
       "Bootstrap 5",
@@ -221,14 +300,20 @@ const PROJECTS = [
       "Chart.js",
       "GitHub Pages"
     ],
-    "links": {}
+    "links": {},
+    "images": [
+      {
+        "src": "assets/img/projects/portfolio.webp",
+        "alt": "This portfolio on a desktop screen"
+      }
+    ]
   }
 ];
 
 const EXPERIENCE = [
   {
-    "role": "IT Support Analyst (Service Desk), Work Placement",
-    "company": "eir business (Eir Evo)",
+    "role": "IT Support Analyst (Service Desk)",
+    "company": "Eir Business (Eir Evo)",
     "location": "Dublin",
     "dates": "Feb 2026 to Aug 2026",
     "intro": "First-line support for client organisations across Ireland, on the service desk of a managed services provider.",
@@ -250,12 +335,12 @@ const EXPERIENCE = [
       "Managed the full account lifecycle for starters and leavers across multiple clients in Entra ID, Active Directory, Exchange and Intune, including MFA resets",
       "Ran remote sessions to install software, update drivers and fix hardware faults on users' devices",
       "Built distribution groups and shared mailboxes, and used message tracing to find and fix a mailbox delivery fault",
-      "Escalated complex issues to infrastructure and specialist teams with full notes, so nobody had to repeat work"
+      "Passed bigger issues on to the infrastructure and specialist teams with full notes, so they didn't have to start from scratch"
     ],
     "cases": [
       {
         "title": "Urgent removal across 100+ devices",
-        "text": "A client needed a flagged application removed from over a hundred machines at short notice. I worked through a wave of calls, guiding users through removal and applying policy updates on each device without letting quality slip."
+        "text": "A client needed a flagged application removed from over a hundred machines at short notice. I worked through a wave of calls, guiding users through removal and applying policy updates on each device."
       },
       {
         "title": "Phishing awareness campaign",
@@ -280,7 +365,19 @@ const EXPERIENCE = [
       "Defender",
       "Bomgar"
     ],
-    "datesFull": "23 February 2026 to 22 August 2026"
+    "datesFull": "23 February 2026 to 22 August 2026",
+    "photos": [
+      {
+        "src": "assets/img/eir-lobby.webp",
+        "alt": "Ground floor lobby at the Eir offices in Dublin",
+        "caption": "Where I worked for six months"
+      },
+      {
+        "src": "assets/img/eir-atrium.webp",
+        "alt": "The atrium of the Eir offices, with the Eir Business area below",
+        "caption": "The Eir Business floor"
+      }
+    ]
   },
   {
     "role": "Call Centre Representative",
@@ -295,8 +392,8 @@ const EXPERIENCE = [
       }
     ],
     "bullets": [
-      "Got to the root of customer queries and explained next steps clearly",
-      "Protected personal data in line with data protection rules"
+      "Worked out what each customer actually needed and explained the next steps",
+      "Handled customer details in line with GDPR"
     ],
     "cases": [],
     "tools": []
@@ -309,7 +406,7 @@ const GRADES = {
   "note": "Year 3 percentages are approximate, taken from the midpoint of each TU Dublin grade band.",
   "years": [
     {
-      "year": "Year 2 (2024–25)",
+      "year": "Year 2 (2024/25)",
       "average": 52,
       "modules": [
         {
@@ -359,7 +456,7 @@ const GRADES = {
       ]
     },
     {
-      "year": "Year 3 (2025–26)",
+      "year": "Year 3 (2025/26)",
       "average": 60,
       "modules": [
         {

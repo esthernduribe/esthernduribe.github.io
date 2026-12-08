@@ -6,40 +6,44 @@
   <title>Esther Nduribe | Cloud Engineering Portfolio</title>
   <meta name="description" content="Esther Nduribe, final-year Cloud Computing student at TU Dublin. Projects, experience, skills and contact details.">
 
-  <!-- Fonts -->
+  <!-- My two fonts from Google Fonts: Newsreader (headings) and Plus Jakarta Sans (everything else) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Caveat:wght@500&family=Instrument+Serif:ital@1&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 (official CDN), then my own styles on top -->
+  <!-- Bootstrap first, then my own stylesheet, so my styles win when they clash (same order as Lab 1) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 
-  <!-- Scripts load with defer: they download straight away but run in order once the HTML is ready -->
+  <!-- defer = the scripts download straight away but only run once the HTML has loaded, and always in this order.
+       data.js has to come before main.js because main.js uses the content in it -->
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/main.js"></script>
 
-  <!-- Apply the saved light/dark theme before the page paints (avoids a flash) -->
+  <!-- This tiny script runs before the page shows, so if someone picked dark mode last time
+       the page doesn't flash white first -->
   <script>
     try {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
-    } catch (e) { /* storage blocked: keep the default light theme */ }
+      // Light by default, dark only if they switched to it before
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+    } catch (e) { /* Some browsers block storage, so it just stays light */ }
   </script>
 </head>
 
-<!-- data-bs-spy turns on Bootstrap Scrollspy: it marks the nav link for the section on screen -->
+<!-- data-bs-spy turns on Bootstrap's scrollspy: it watches which section you're looking at
+     and marks that link in the navbar as active (my CSS draws the red line under it) -->
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== NAVBAR (Bootstrap navbar + collapse) ===== -->
+  <!-- ===== NAVBAR =====
+       Bootstrap navbar. navbar-expand-lg means the links show in a row on big screens,
+       and below that they fold into the menu button (navbar-toggler + collapse) -->
   <nav id="mainNav" class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
     <div class="container-fluid px-3 px-lg-4">
-      <a class="navbar-brand" href="#top">ESTHER<span>.</span></a>
+      <a class="navbar-brand" href="#top">Esther Nduribe</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
               aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
@@ -53,9 +57,8 @@
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
-              <span class="theme-toggle-dot" aria-hidden="true"></span>
-            </button>
+            <!-- The words change to "Light mode" when dark mode is on (main.js section 6) -->
+            <button class="theme-toggle" type="button" id="themeToggle">Dark mode</button>
           </li>
           <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
             <button class="btn btn-brand btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#contactModal">Get in touch</button>
@@ -67,37 +70,16 @@
 
   <main id="main">
 
-    <!-- ===== HERO ===== -->
+    <!-- ===== HERO =====
+         Bootstrap grid: text on the left (col-lg-7), my photo on the right (col-lg-5).
+         order-1 / order-2 swaps them on phones so my photo comes first -->
     <header id="top" class="hero">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
 
-      <!-- slow rotating badge (decorative) -->
-      <div class="hero-badge" aria-hidden="true">
-        <svg viewBox="0 0 100 100">
-          <defs><path id="badgePath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-          <circle cx="50" cy="50" r="48" stroke-width="1"/>
-          <text><textPath href="#badgePath">OPEN TO GRADUATE ROLES · 2027 ·</textPath></text>
-        </svg>
-      </div>
-
-      <!-- the giant word is decorative; the real name is the h1 below -->
-      <p class="hero-name" aria-hidden="true">ESTHER</p>
-
-      <!-- Bootstrap grid: copy | photo | quick facts on desktop; photo first on phones -->
-      <div class="container-fluid hero-grid">
-        <div class="row align-items-end g-0">
-
-          <div class="col-12 col-lg-6 order-1 order-lg-2 hero-stage">
-            <div class="hero-circle" aria-hidden="true"></div>
-            <picture>
-              <source srcset="assets/img/esther-cutout.webp" type="image/webp">
-              <img class="hero-photo" src="assets/img/esther-cutout.png" width="900" height="900"
-                   alt="Portrait of Esther Nduribe">
-            </picture>
-          </div>
-
-          <div class="col-12 col-lg-3 order-2 order-lg-1 hero-side">
-            <h1 class="hero-surname"><span class="visually-hidden">Esther </span>NDURIBE</h1>
-            <p class="hero-role">cloud engineering</p>
+          <div class="col-lg-7 order-2 order-lg-1">
+            <h1 class="hero-title">Esther Nduribe</h1>
+            <p class="hero-role">Cloud engineering</p>
             <p class="hero-intro">Final-year Cloud Computing student at TU Dublin. I like my systems secure, my code tidy and my designs bold.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
               <a class="btn btn-brand" href="#projects">View my work</a>
@@ -105,91 +87,77 @@
             </div>
           </div>
 
-          <div class="col-12 col-lg-3 order-3 hero-side">
-            <ul class="callouts" aria-label="Quick facts">
-              <li>BTech Networking, Merit</li>
-              <li>400+ support tickets resolved</li>
-              <li>AWS · OpenTofu · Linux</li>
-            </ul>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <picture>
+              <source srcset="assets/img/esther.webp" type="image/webp">
+              <img class="hero-photo" src="assets/img/esther.jpg" width="800" height="1000" alt="Portrait of Esther Nduribe">
+            </picture>
           </div>
 
         </div>
       </div>
     </header>
 
-    <!-- ===== SKILLS MARQUEE (decorative, the full list is in Skills) ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>AWS</span><span class="dot">●</span><span>OPENTOFU</span><span class="dot">●</span><span><em>networking</em></span><span class="dot">●</span><span>PYTHON</span><span class="dot">●</span><span>LINUX</span><span class="dot">●</span><span>SECURITY</span><span class="dot">●</span><span>MICROSOFT 365</span><span class="dot">●</span>
-        <span>AWS</span><span class="dot">●</span><span>OPENTOFU</span><span class="dot">●</span><span><em>networking</em></span><span class="dot">●</span><span>PYTHON</span><span class="dot">●</span><span>LINUX</span><span class="dot">●</span><span>SECURITY</span><span class="dot">●</span><span>MICROSOFT 365</span><span class="dot">●</span>
-      </div>
-    </div>
-
-    <!-- ===== ABOUT ===== -->
+    <!-- ===== ABOUT =====
+         like most sections: heading in a narrow column on the left (col-lg-3),
+         content on the right (col-lg-9). On phones they just stack -->
     <section id="about" class="band">
       <div class="container">
-        <h2 class="section-title">ABOUT <em>me</em></h2>
-        <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-lg-6">
-            <p class="lead-text">I'm Esther, a final-year Cloud Computing student at TU Dublin with a background in networking.</p>
-            <p>I've always been a creative person, whether that's fashion, music or design, and engineering turned out to be where that creativity fits best. Designing a system is a lot like designing anything else: it has to work, it has to make sense to the people using it, and it should be built with care.</p>
-            <p>Six months on an enterprise service desk showed me what happens when infrastructure isn't built well, and that's the part I want to fix. I'm looking for a graduate role in cloud engineering.</p>
-          </div>
-          <div class="col-lg-6">
-            <div class="about-collage">
-              <!-- retro laptop with a terminal (pure CSS) -->
-              <figure class="laptop" aria-label="Terminal showing a successful OpenTofu plan">
-                <div class="laptop-screen">
-                  <p><span class="prompt">$</span> whoami</p>
-                  <p class="out">esther: cloud computing, tu dublin</p>
-                  <p><span class="prompt">$</span> tofu plan -var region=eu-west-1</p>
-                  <p class="out ok">checkov: 81 passed, 0 failed</p>
-                  <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
-                </div>
-                <div class="laptop-base"></div>
-              </figure>
-              <!-- clipped lined-paper note -->
-              <aside class="note" aria-label="Quick facts">
-                <span class="note-clip" aria-hidden="true"></span>
-                <p class="note-title">quick facts</p>
-                <ul>
-                  <li>Based in Dublin</li>
-                  <li>400+ tickets resolved on placement</li>
-                  <li>BTech Networking, Merit</li>
-                  <li>CCNA and AWS Cloud Practitioner in progress</li>
-                </ul>
-              </aside>
-            </div>
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title section-rail">About</h2></div>
+          <div class="col-lg-9">
+            <p class="lead-text">I got into tech through networking, and now I'm finishing my degree in cloud.</p>
+            <p>I did my BTech in Networking Technologies at TU Dublin, then spent six months on the service desk at Eir Business, sorting out accounts, devices and email for companies around Ireland. A lot of the problems I fixed there came from systems that weren't set up properly in the first place, and that's what got me interested in building the infrastructure myself.</p>
+            <p>Outside of tech I'm into fashion, music and design, so I care about how things look as well as how they work. I'm looking for a graduate role in cloud engineering when I finish in 2027.</p>
+
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== EDUCATION ===== -->
-    <section id="education" class="band band--tint">
+    <section id="education" class="band">
       <div class="container">
-        <h2 class="section-title">EDUCATION <em>so far</em></h2>
+        <!-- Education and projects need the full width, so the heading sits on top with a short line beside it -->
+        <div class="row g-2 align-items-baseline mb-4">
+          <div class="col-lg-3"><h2 class="section-title mb-0">Education</h2></div>
+          <div class="col-lg-9"><p class="section-intro mb-0">My BTech is done and I'm in the final year of the BSc.</p></div>
+        </div>
 
+        <!-- My BTech gets the big card (it's my finished degree) and the other two stack beside it.
+             These are Bootstrap cards (card + card-body) -->
         <div class="row g-4 mb-5">
-          <div class="col-md-4">
-            <article class="card edu-card h-100"><div class="card-body">
-              <p class="mono-label">2026 – 2027 · current</p>
+          <div class="col-lg-7">
+            <article class="card edu-card edu-card--feature h-100"><div class="card-body">
+              <div class="row g-4 align-items-center">
+                <div class="col-sm-7">
+                  <p class="date-label">2024 to 2026</p>
+                  <h3 class="card-title">BTech Networking Technologies</h3>
+                  <p class="award mb-3">Merit Grade 2</p>
+                  <p class="mb-2">Strongest modules in my award year:</p>
+                  <ul class="edu-highlights">
+                    <li><span>A2</span> Fundamentals of Network Security (CCNA Security)</li>
+                    <li><span>A3</span> Multimedia Voice and Video Networking</li>
+                  </ul>
+                </div>
+                <div class="col-sm-5">
+                  <figure class="grad-photo">
+                    <img src="assets/img/graduation.webp" width="700" height="977" alt="Esther at her graduation in a cap and gown, holding her BTech parchment and flowers" loading="lazy">
+                    <figcaption>Graduation day, October 2026</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div></article>
+          </div>
+          <div class="col-lg-5 d-flex flex-column gap-4">
+            <article class="card edu-card"><div class="card-body">
+              <p class="date-label">2026 to 2027, current</p>
               <h3 class="card-title">BSc (Hons) Cloud Computing</h3>
               <p class="mb-2">TU Dublin · Level 8</p>
               <p class="small text-muted-brand mb-0">Private Cloud Architecture, Data Visualisation, Ethics and IT Governance, Final Year Project</p>
             </div></article>
-          </div>
-          <div class="col-md-4">
-            <article class="card edu-card edu-card--red h-100"><div class="card-body">
-              <p class="mono-label">2024 – 2026</p>
-              <h3 class="card-title">BTech Networking Technologies</h3>
-              <p class="mb-2">TU Dublin · Level 7</p>
-              <p class="award mb-0">Merit Grade 2</p>
-            </div></article>
-          </div>
-          <div class="col-md-4">
-            <article class="card edu-card h-100"><div class="card-body">
-              <p class="mono-label">2023 – 2024</p>
+            <article class="card edu-card"><div class="card-body">
+              <p class="date-label">2023 to 2024</p>
               <h3 class="card-title">QQI Level 6 Software Development</h3>
               <p class="mb-0">Rathmines College</p>
             </div></article>
@@ -200,7 +168,7 @@
           <div class="col-lg-5">
             <h3 class="sub-title">The trend</h3>
             <p>My average went up from Year 2 to my award year, with two A grades in Year 3.</p>
-            <!-- Chart.js draws the grades chart into this canvas (main.js) -->
+            <!-- Empty canvas: Chart.js draws the grades chart in here (section 3 of main.js) -->
             <div class="chart-box">
               <canvas id="gradesChart" role="img" aria-label="Line chart: average grade rose from 52 percent in Year 2 to about 60 percent in Year 3"></canvas>
             </div>
@@ -208,22 +176,23 @@
           </div>
           <div class="col-lg-7">
             <h3 class="sub-title">Module grades</h3>
-            <!-- Bootstrap accordion, built from GRADES in data.js -->
+            <!-- Empty on purpose: main.js builds a Bootstrap accordion here from GRADES in data.js -->
             <div class="accordion brand-accordion" id="gradesAccordion"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- checkerboard divider -->
-    <div class="checker" aria-hidden="true"></div>
 
     <!-- ===== PROJECTS ===== -->
     <section id="projects" class="band">
       <div class="container">
-        <h2 class="section-title">PROJECTS <em>I've built</em></h2>
+        <div class="row g-2 align-items-baseline mb-4">
+          <div class="col-lg-3"><h2 class="section-title mb-0">Projects</h2></div>
+          <div class="col-lg-9"><p class="section-intro mb-0">College projects from Years 2, 3 and 4, plus one I built on my own. Click any of them for the details.</p></div>
+        </div>
 
-        <!-- Filter + search (main.js) -->
+        <!-- The filter buttons and the cards get added by main.js (section 1) -->
         <div class="project-tools">
           <div class="filter-group" role="group" aria-label="Filter projects by category" id="projectFilters"></div>
           <div class="search-wrap">
@@ -231,7 +200,7 @@
             <input type="search" id="projectSearch" class="form-control brand-input" placeholder="Search: AWS, Python, IoT…">
           </div>
         </div>
-        <p class="mono-label mb-3" id="projectCount" aria-live="polite"></p>
+        <p class="count-text mb-3" id="projectCount" aria-live="polite"></p>
 
         <div class="row g-4" id="projectGrid"></div>
         <div class="empty-state d-none" id="projectEmpty">
@@ -239,32 +208,35 @@
           <button class="btn btn-outline-brand btn-sm" type="button" id="clearFilters">Show all projects</button>
         </div>
 
-        <!-- Live from GitHub (main.js fetches the GitHub API) -->
+        <!-- My latest GitHub repos get loaded in here live (section 5 of main.js) -->
         <div class="github-block">
-          <h3 class="sub-title">Latest on <em>GitHub</em></h3>
+          <h3 class="sub-title">Latest on GitHub</h3>
           <p class="text-muted-brand">Pulled live from my GitHub account each time the page loads.</p>
-          <div class="row g-3" id="repoGrid">
-            <div class="col-12"><p class="mono-label">Loading repositories…</p></div>
-          </div>
+          <ul class="repo-list" id="repoGrid">
+            <li><p class="text-muted-brand">Loading repositories…</p></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== EXPERIENCE (dark band) ===== -->
-    <section id="experience" class="band band--ink">
+    <!-- ===== EXPERIENCE =====
+         the jobs get built by main.js (section 4) from EXPERIENCE in data.js -->
+    <section id="experience" class="band">
       <div class="container">
-        <h2 class="section-title">EXPERIENCE <em>at work</em></h2>
-        <div id="experienceList"></div>
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title section-rail">Experience</h2></div>
+          <div class="col-lg-9"><div id="experienceList"></div></div>
+        </div>
       </div>
     </section>
 
     <!-- ===== SKILLS + ACHIEVEMENTS ===== -->
     <section id="skills" class="band">
       <div class="container">
-        <h2 class="section-title">SKILLS <em>& wins</em></h2>
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-7">
-            <!-- Bootstrap nav-pills tabs -->
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title section-rail">Skills &amp; achievements</h2></div>
+          <div class="col-lg-5">
+            <!-- Bootstrap nav-pills: clicking a pill shows its matching tab-pane underneath (no JS of mine needed) -->
             <ul class="nav nav-pills brand-pills mb-4" id="skillTabs" role="tablist">
               <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-cloud" data-bs-toggle="pill" data-bs-target="#pane-cloud" type="button" role="tab" aria-controls="pane-cloud" aria-selected="true">Cloud</button></li>
               <li class="nav-item" role="presentation"><button class="nav-link" id="tab-net" data-bs-toggle="pill" data-bs-target="#pane-net" type="button" role="tab" aria-controls="pane-net" aria-selected="false">Networking</button></li>
@@ -290,14 +262,12 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-5">
+          <div class="col-lg-4">
             <h3 class="sub-title">Achievements</h3>
-            <!-- Bootstrap list group -->
+            <!-- Bootstrap list group. The badges show a tooltip with the full name when you hover -->
             <ul class="list-group brand-list">
-              <li class="list-group-item"><strong>BTech with Merit</strong><span>TU Dublin, 2026</span></li>
-              <li class="list-group-item"><strong>81 / 81 security checks passed</strong><span>AWS EU Baseline, open source</span></li>
-              <li class="list-group-item"><strong>400+ tickets resolved</strong><span>Above the weekly target on placement</span></li>
-              <li class="list-group-item"><strong>Phishing campaign data</strong><span>Logged responses for a client's live test</span></li>
+              <li class="list-group-item"><strong>Graduated with Merit</strong><span>BTech Networking Technologies, TU Dublin, 2026</span></li>
+              <li class="list-group-item"><strong>Published my first open-source project</strong><span>AWS EU Baseline, free for anyone to reuse</span></li>
               <li class="list-group-item"><strong>Certifications in progress</strong>
                 <span>
                   <span class="badge brand-badge" data-bs-toggle="tooltip" data-bs-title="Cisco Certified Network Associate">CCNA</span>
@@ -313,23 +283,24 @@
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="band band--tint">
       <div class="container">
-        <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-lg-7">
-            <h2 class="contact-title">LET'S <em>work</em><br>TOGETHER</h2>
+        <div class="row g-4">
+          <div class="col-lg-3"><h2 class="section-title section-rail">Contact</h2></div>
+          <div class="col-lg-9 col-xl-7">
             <p class="lead-text">I'm open to graduate roles in cloud engineering. If you'd like to chat, get in touch.</p>
 
             <ul class="contact-list">
               <li>
-                <span class="mono-label">email</span>
+                <span class="contact-label">Email</span>
                 <span class="contact-value">esthernduribe@gmail.com</span>
                 <button class="btn btn-outline-brand btn-sm copy-btn" type="button" data-copy="esthernduribe@gmail.com">Copy</button>
               </li>
-              <li><span class="mono-label">linkedin</span><a class="contact-value" href="https://www.linkedin.com/in/esther-nduribe-979069283" target="_blank" rel="noopener">in/esther-nduribe</a></li>
-              <li><span class="mono-label">github</span><a class="contact-value" href="https://github.com/esthernduribe" target="_blank" rel="noopener">github.com/esthernduribe</a></li>
-              <li><span class="mono-label">location</span><span class="contact-value">Dublin, Ireland</span></li>
+              <li><span class="contact-label">LinkedIn</span><a class="contact-value" href="https://www.linkedin.com/in/esther-nduribe-979069283" target="_blank" rel="noopener">in/esther-nduribe</a></li>
+              <li><span class="contact-label">GitHub</span><a class="contact-value" href="https://github.com/esthernduribe" target="_blank" rel="noopener">github.com/esthernduribe</a></li>
+              <li><span class="contact-label">Location</span><span class="contact-value">Dublin, Ireland</span></li>
             </ul>
 
-            <!-- Contact form: Bootstrap form controls + validation styles, my own submit handler (main.js) -->
+            <!-- Contact form. novalidate turns off the browser's own pop-ups so Bootstrap's error
+                 messages (invalid-feedback) show instead. main.js section 8 handles sending -->
             <form id="contactForm" class="contact-form needs-validation" novalidate>
               <p class="small text-muted-brand">Fields marked <span class="req">*</span> are required.</p>
               <div class="row g-3">
@@ -367,28 +338,23 @@
             </form>
             <div id="formSuccess" class="alert brand-alert d-none mt-4" role="status" tabindex="-1"></div>
           </div>
-          <div class="col-lg-5">
-            <!-- photo-booth strip -->
-            <div class="booth" aria-label="Photo booth strip of Esther">
-              <img src="assets/img/booth-1.webp" width="360" height="480" alt="Esther, portrait" loading="lazy">
-              <img src="assets/img/booth-2.webp" width="360" height="480" alt="Esther, close-up" loading="lazy">
-              <img src="assets/img/booth-3.webp" width="360" height="480" alt="Esther, eyes detail" loading="lazy">
-              <img src="assets/img/booth-4.webp" width="360" height="480" alt="Esther, pearl necklace detail" loading="lazy">
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== HOBBIES (last, as the brief suggests) ===== -->
+    <!-- ===== HOBBIES ===== (last, like the brief suggests) -->
     <section id="hobbies" class="band">
       <div class="container">
-        <h2 class="section-title">OFF <em>the clock</em></h2>
         <div class="row g-4">
-          <div class="col-sm-6 col-lg-3"><article class="card hobby-card h-100"><div class="card-body"><span class="hobby-no">01</span><h3 class="card-title">Electric guitar</h3><p class="card-text">Learning slowly, a little every day. Good practice for patience.</p></div></article></div>
-          <div class="col-sm-6 col-lg-3"><article class="card hobby-card hobby-card--red h-100"><div class="card-body"><span class="hobby-no">02</span><h3 class="card-title">Fashion</h3><p class="card-text">I've always loved how clothes tell a story about the person wearing them.</p></div></article></div>
-          <div class="col-sm-6 col-lg-3"><article class="card hobby-card h-100"><div class="card-body"><span class="hobby-no">03</span><h3 class="card-title">Graphic design</h3><p class="card-text">I design for fun, and it shapes how I think about layout and user experience, including this site.</p></div></article></div>
-          <div class="col-sm-6 col-lg-3"><article class="card hobby-card hobby-card--heart h-100"><div class="card-body"><span class="hobby-no">04</span><h3 class="card-title">Portuguese</h3><p class="card-text">I took lessons in Dublin. Not fluent yet, but I loved it and plan to pick it back up.</p></div></article></div>
+          <div class="col-lg-3"><h2 class="section-title">Outside of tech</h2></div>
+          <div class="col-lg-9">
+            <div class="hobby-list">
+              <div class="hobby"><h3>Electric guitar</h3><p>I'm still a beginner, but I try to practise a bit every day.</p></div>
+              <div class="hobby"><h3>Fashion</h3><p>I love putting outfits together and keeping up with what's new.</p></div>
+              <div class="hobby"><h3>Graphic design</h3><p>I make designs for fun, which is a big part of why I fussed so much over how this site looks.</p></div>
+              <div class="hobby"><h3>Portuguese</h3><p>I took lessons in Dublin. Not fluent yet, but I loved it and plan to pick it back up.</p></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -399,17 +365,22 @@
   <footer class="site-footer">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
       <p class="mb-0">Designed and built by Esther Nduribe, 2026. Bootstrap 5, vanilla JavaScript, hosted on GitHub Pages.</p>
-      <a href="#top" class="footer-top">Back to top ↑</a>
+      <div class="d-flex gap-4">
+        <a href="docs.html" class="footer-top">How I built this</a>
+        <a href="#top" class="footer-top">Back to top</a>
+      </div>
     </div>
   </footer>
 
-  <!-- ===== PROJECT DETAILS MODAL (filled in by main.js) ===== -->
+  <!-- ===== PROJECT POP-UP =====
+       one Bootstrap modal shared by every project. main.js fills it in with
+       whichever project you clicked, right before it opens -->
   <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content brand-modal">
         <div class="modal-header">
           <div>
-            <p class="mono-label mb-1" id="projectModalMeta"></p>
+            <p class="date-label mb-1" id="projectModalMeta"></p>
             <h2 class="modal-title" id="projectModalTitle"></h2>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -419,19 +390,22 @@
     </div>
   </div>
 
-  <!-- ===== TOAST (feedback after copying the email) ===== -->
+  <!-- ===== TOAST =====
+       the little "email copied" message that pops up in the corner -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="copyToast" class="toast brand-toast" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-body">Email copied to your clipboard.</div>
     </div>
   </div>
 
-  <!-- ===== CONTACT MODAL (Bootstrap modal, required by the brief) ===== -->
+  <!-- ===== CONTACT POP-UP =====
+       the brief asks for a button that opens a modal with my contact details.
+       Both "Get in touch" buttons open this (data-bs-toggle="modal") -->
   <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content brand-modal">
         <div class="modal-header">
-          <h2 class="modal-title fs-4" id="contactModalTitle" style="font-family:var(--f-display)">LET'S <em style="font-family:var(--f-accent);color:var(--red);font-weight:400">talk</em></h2>
+          <h2 class="modal-title" id="contactModalTitle">Get in touch</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
