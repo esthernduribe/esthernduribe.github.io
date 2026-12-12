@@ -44,7 +44,8 @@
     <header class="doc-cover">
       <div class="container">
         <h1>How I built my portfolio</h1>
-        <p class="lead-text mt-4 mb-0">This page explains how I built my portfolio with Bootstrap 5, what my own JavaScript does, and why I designed it the way I did.</p>
+        <p class="lead-text mt-4">This page explains how I built my portfolio with Bootstrap 5, what my own JavaScript does, and why I designed it the way I did.</p>
+        <p class="mb-0">Live website: <a href="https://esthernduribe.github.io" target="_blank" rel="noopener">https://esthernduribe.github.io</a></p>
       </div>
     </header>
 
@@ -57,14 +58,14 @@
 
         <h3>What the brief asked for</h3>
         <ul>
-          <li>Built with Bootstrap, no template: Bootstrap 5.3.8 from the official CDN, all layouts written by me. 11 Bootstrap components and utilities (see Bootstrap components).</li>
+          <li>Built with Bootstrap, no template: Bootstrap 5.3.8 from the official CDN, all layouts written by me. 13 Bootstrap components and utilities (see Bootstrap components).</li>
           <li>At least 7 sections: 8 sections (Hero, About, Education, Projects, Experience, Skills and achievements, Contact, Hobbies), plus a footer.</li>
           <li>Hero with photo, name, discipline: My photo beside my name, "Cloud engineering", a one-line intro and two buttons.</li>
           <li>About me: A short bio in my own words.</li>
           <li>Education and module grades: My three qualifications, newest first, with my graduation photo under the BTech, and every BTech module grade in a card for each year at the end of the section.</li>
           <li>2nd, 3rd and 4th year projects: 8 projects. Year 2 (Latte Bar website, PIC clock), Year 3 (RFID monitor), Year 4 (security lab, storage comparison, H&amp;M dashboard, this portfolio) and my personal AWS EU Baseline, grouped under a heading for each year.</li>
           <li>Work placement / experience: My six-month Eir Business (Eir Evo) placement as an IT Support Analyst, with my duties and four short examples, plus Abtran. I list it by job title, the way it would appear on a CV.</li>
-          <li>Skills and achievements: My skills grouped by area, then a short list of achievements.</li>
+          <li>Skills and achievements: My skills grouped by area and a short list of achievements, both as borderless list groups.</li>
           <li>Detailed contact section: Email (a tap opens your email app) with a copy button, LinkedIn, GitHub, location and a validated contact form.</li>
           <li>Button that opens a contact modal: "Get in touch" in the navbar and hero opens a Bootstrap modal with my details.</li>
           <li>Hobbies at the end: The last section covers guitar, fashion, graphic design and Portuguese.</li>
@@ -79,13 +80,28 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">Bootstrap components</h2>
-        <p>Bootstrap's CSS loads before my own stylesheet, so my styles can override it (the same order as Lab 1). I restyled the components through Bootstrap's own CSS variables, like <code>--bs-card-bg</code> and <code>--bs-border-radius</code>, so the behaviour and accessibility Bootstrap gives you stay the same and only the look changes. I used 11 components and utilities.</p>
+        <p>Bootstrap's CSS loads before my own stylesheet, so my styles can override it (the same order as Lab 1). I restyled the components through Bootstrap's own CSS variables, like <code>--bs-card-bg</code> and <code>--bs-border-radius</code>, so the behaviour and accessibility Bootstrap gives you stay the same and only the look changes. I used 13 components and utilities:</p>
+        <ul>
+          <li>Grid (<code>container</code>, <code>row</code>, <code>col-*</code>)</li>
+          <li>Navbar, with Collapse for the mobile menu</li>
+          <li>Scrollspy</li>
+          <li>Buttons</li>
+          <li>Modal (contact details)</li>
+          <li>Cards</li>
+          <li>Table (module grades, borderless)</li>
+          <li>List group (skills, achievements and hobbies, borderless)</li>
+          <li>Toast (email copied)</li>
+          <li>Forms, with Bootstrap's validation styles</li>
+          <li>Alert (form success message)</li>
+          <li>Close button</li>
+          <li>Utilities (spacing, flex, display, <code>sticky-top</code>, <code>visually-hidden</code>)</li>
+        </ul>
 
         <h4>Layout</h4>
         <p>The whole page sits on the grid (<code>container</code>, <code>row</code>, <code>col-*</code>). Each section has its heading on top and its content on the grid underneath, for example my contact details and the form side by side in <code>col-lg-5</code> and <code>col-lg-7</code>. In the hero, <code>order-*</code> puts my photo above my name on phones. The navbar uses <code>navbar-expand-lg</code>, so below 992px the links fold into a menu button. Scrollspy on the body marks the link for the section you're reading, and my CSS makes it bold. The Projects section is long, so I narrowed the area scrollspy watches to a strip under the navbar with <code>data-bs-root-margin</code>, otherwise it lit up the wrong link. Utilities like <code>d-flex</code>, <code>gap-3</code>, <code>sticky-top</code>, <code>visually-hidden</code> and <code>d-none</code> cover spacing and hidden text, so I didn't need my own CSS for those.</p>
 
         <h4>Content</h4>
-        <p>Cards hold my BTech module grades (one card per year), my GitHub repositories, which my JavaScript builds from the GitHub API, and the four examples from my placement, so each one reads as its own short story.</p>
+        <p>Cards hold my BTech module grades (one card per year, each with a borderless table inside), my GitHub repositories, which my JavaScript builds from the GitHub API, and the four examples from my placement, so each one reads as its own short story.</p>
 
         <h4>Actions and feedback</h4>
         <p>Every action is a Bootstrap button, solid for the main one and outlined for the second. A modal with my contact details opens from both "Get in touch" buttons. Bootstrap handles opening it, closing it with Esc or the close button, and keeping keyboard focus inside. The contact form uses Bootstrap's validation styles to show errors under each field, an alert confirms the message is ready, and a toast confirms the email was copied.</p>
@@ -102,10 +118,10 @@
         <p>All of this is in <code>js/main.js</code>, on top of what Bootstrap does by itself. The content (projects, grades and experience) is stored as data in <code>js/data.js</code> and the page is built from it, so adding a project means adding one object, and it appears under the right year.</p>
 
         <h4>1. Projects grouped by year, with a year filter (dynamic)</h4>
-        <p>Builds each project from <code>PROJECTS</code> in the same layout as a job in Experience: title, module and year, a short summary, screenshots, what I did and the tools. Projects are grouped under Year 4, Year 3, Year 2 and Personal, and there's a button for Personal and each year, with All at the end. Clicking one rebuilds the list with just that year and says how many match ("Showing 2 of 8 projects"). There's only a button for a year that has a project in it, so a filter never comes back empty. This lets my lecturer or a recruiter jump straight to one year's work.</p>
+        <p>Builds each project from <code>PROJECTS</code> in the same layout as a job in Experience: title, module and year, a short summary, screenshots, what I did and the tools. Projects are grouped under Year 4, Year 3, Year 2 and Personal, and there's a button for Personal and each year, with All at the end. The section opens on my Personal project so it isn't a wall of projects straight away. Clicking a button rebuilds the list with just that year and says how many match ("Showing 2 of 8 projects"). There's only a button for a year that has a project in it, so a filter never comes back empty. This lets my lecturer or a recruiter jump straight to one year's work.</p>
 
         <h4>2. Module grades (dynamic)</h4>
-        <p>Builds a card for each year of my BTech from <code>GRADES</code>, newest year first, with each module on its own line and its grade beside it. The cards sit at the end of Education, after all three qualifications.</p>
+        <p>Builds a card for each year of my BTech from <code>GRADES</code>, newest year first, with each module and its grade in a borderless Bootstrap table. The cards sit at the end of Education, after all three qualifications.</p>
 
         <h4>3. Experience (dynamic)</h4>
         <p>Builds each job from <code>EXPERIENCE</code>: the role, office photos, duties and, only for jobs that have them, a card for each example. Every job follows the same CV-style layout.</p>
@@ -227,24 +243,7 @@
           <li>Every button and link works: Pass. Menu, year filter, contact pop-up, copy buttons and form all checked</li>
           <li>Favicon, page titles and descriptions: Pass. My initials as the tab icon, and both pages have their own title and meta description</li>
           <li>Lighthouse (Performance / Accessibility / Best practices / SEO): <!-- Lighthouse scores from the live site --></li>
-          <li>W3C HTML validator: <!-- HTML validator result --></li>
-          <li>W3C CSS validator: <!-- CSS validator result --></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- ===== USABILITY TESTING ===== -->
-    <section class="doc-band">
-      <div class="container">
-        <h2 class="chapter">Usability testing</h2>
-        <p>I'm following the UX evaluation process from class (identify, investigate, redesign, test). Three people each do the three tasks below on the live site while I watch without helping. I note whether they finish, how long it takes and where they hesitate, then fix the biggest problem and test it again.</p>
-        <ol>
-          <li>Find Esther's AWS project and say what it does.</li>
-          <li>Send Esther a message about a graduate role.</li>
-          <li>Copy Esther's email address.</li>
-        </ol>
-        <!-- results from the 3 testers go here: for each task, how many finished, average time and where people hesitated.
-             Then the main problem, which heuristic it breaks, the change I made and the retest -->
       </div>
     </section>
 
@@ -257,7 +256,7 @@
           <li>Pen and paper (wireframes)</li>
           <li>Visual Studio Code, Git, GitHub, GitHub Pages</li>
           <li>Bootstrap 5.3.8, Google Fonts, GitHub REST API</li>
-          <li>Chrome DevTools (device sizes), Lighthouse, W3C validators</li>
+          <li>Chrome DevTools (device sizes), Lighthouse</li>
         </ul>
 
         <h3>References</h3>
@@ -279,7 +278,7 @@
           <li>Add short case-study pages for my top two projects, with architecture diagrams.</li>
           <li>Host it on my own domain on AWS (S3 and CloudFront), which suits a cloud engineering portfolio.</li>
           <li>Connect the contact form to a form service so messages send directly.</li>
-          <li>Repeat the usability test with recruiters, my real audience.</li>
+          <li>Test it with a few recruiters, my real audience, and see where they get stuck.</li>
         </ul>
       </div>
     </section>
