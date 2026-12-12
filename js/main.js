@@ -26,7 +26,7 @@ const list = $('#projectList');
 const filterBox = $('#projectFilters');
 // Order the years appear on the page, newest first
 const GROUPS = ['Year 4', 'Year 3', 'Year 2', 'Personal'];
-let activeYear = 'Personal';   // opens on my own project, the other years are a click away
+let activeYear = 'All';
 
 // Personal first, then oldest to newest, with All at the end.
 // Only years that have a project get a button, so no button ever shows zero
@@ -89,13 +89,9 @@ function renderGrades() {
     <div class="col-md-6">
       <div class="card grade-card">
         <h4 class="grades-year">${esc(y.year)}</h4>
-        <table class="table table-sm table-borderless grade-table mb-0">
-          <caption class="visually-hidden">${esc(y.year)} module grades</caption>
-          <thead class="visually-hidden"><tr><th scope="col">Module</th><th scope="col">Grade</th></tr></thead>
-          <tbody>
-            ${y.modules.map((m) => `<tr><td>${esc(m.name)}</td><td>${esc(m.grade)}</td></tr>`).join('')}
-          </tbody>
-        </table>
+        <ul class="grade-list">
+          ${y.modules.map((m) => `<li><span>${esc(m.name)}</span><span>${esc(m.grade)}</span></li>`).join('')}
+        </ul>
       </div>
     </div>`).join('');
 }
@@ -213,3 +209,8 @@ renderProjects();
 renderGrades();
 renderExperience();
 loadRepos();
+
+// ScrollSpy measured the page before the projects, grades and jobs were added,
+// so its section positions are wrong until it measures again
+const spy = bootstrap.ScrollSpy.getInstance(document.body);
+if (spy) spy.refresh();
