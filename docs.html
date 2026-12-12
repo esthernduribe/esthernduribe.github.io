@@ -25,6 +25,11 @@
     .doc-band h4 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 .4rem; }
     .doc-band code { font-family: inherit; font-size: inherit; font-style: italic; color: inherit; white-space: nowrap; }
     .doc-band ul li, .doc-band ol li { margin-bottom: .5rem; max-width: 72ch; }
+    .doc-shot { display: block; width: auto; max-width: min(100%, 720px); height: auto; border: 1px solid var(--line); margin: .5rem 0 1.5rem; }
+    .doc-shot-tall { max-width: min(100%, 600px); }
+    .doc-shots { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+    .doc-shot-phone { max-width: min(100%, 260px); }
+    .doc-shot-tablet { max-width: min(100%, 440px); }
   </style>
 </head>
 <body>
@@ -63,7 +68,7 @@
           <li>Hero with photo, name, discipline: My photo beside my name, "Cloud engineering", a one-line intro and two buttons.</li>
           <li>About me: A short bio in my own words.</li>
           <li>Education and module grades: My three qualifications, newest first, with my graduation photo under the BTech, and every BTech module grade in a card for each year at the end of the section.</li>
-          <li>2nd, 3rd and 4th year projects: 8 projects. Year 2 (Latte Bar website, PIC clock), Year 3 (RFID monitor), Year 4 (security lab, storage comparison, H&amp;M dashboard, this portfolio) and my personal AWS EU Baseline, grouped under a heading for each year.</li>
+          <li>2nd, 3rd and 4th year projects: 7 projects. Year 2 (Latte Bar website, PIC clock), Year 3 (RFID monitor), Year 4 (storage comparison, H&amp;M dashboard, this portfolio) and my personal AWS EU Baseline, grouped under a heading for each year.</li>
           <li>Work placement / experience: My six-month Eir Business (Eir Evo) placement as an IT Support Analyst, with my duties and four short examples, plus Abtran. I list it by job title, the way it would appear on a CV.</li>
           <li>Skills and achievements: My skills grouped by area and a short list of achievements, both as borderless list groups.</li>
           <li>Detailed contact section: Email (a tap opens your email app) with a copy button, LinkedIn, GitHub, location and a validated contact form.</li>
@@ -135,7 +140,6 @@
         <h4>6. Contact form</h4>
         <p>Stops the normal submit, checks the fields with <code>checkValidity()</code> and moves focus to the first problem. Once it's valid it shows a short thank-you message and opens the visitor's email app with the message filled in, since there's no server behind the form.</p>
 
-        <p>Any text from my data or from GitHub goes through a small <code>esc()</code> function before it's added to the page, so it can't break the HTML or run as code.</p>
       </div>
     </section>
 
@@ -171,10 +175,10 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">Design process</h2>
-        <p>I started by gathering all my content from my CVs, placement report, transcripts and old project reports, so I was designing around real text and photos instead of placeholders. My first version was loud. I'd been looking at fashion magazines and some neo-brutalist sites, so it had chunky condensed headlines, thick borders, hard shadows and a cut-out photo of me in front of my name.</p>
-        <!-- screenshot of the first (loud) version could go here -->
-        <p>When I looked at it the way a recruiter would, it felt more like a magazine than a CV for a tech job, so I calmed it down and used a normal headshot instead of the cut-out. That second version still looked like a template to me: a serif for headings, thin lines between everything, small grey labels above titles and a red accent used only in tiny places. So I moved to one sans-serif font, proper Bootstrap cards and buttons, headings above each section and no accent colour. I also dropped my Bash labs, because they were weekly exercises rather than a project. I built it mobile first with the Bootstrap grid, then adjusted it for bigger screens.</p>
-        <!-- wireframe photos (mobile and desktop) go here -->
+        <p>I started by gathering all my content from my CVs, placement report, transcripts and old project reports, so I was designing around real text and photos instead of placeholders.</p>
+        <p>An earlier version looked like a template to me: a serif for headings, thin lines between everything, small grey labels above titles and a red accent used only in tiny places. So I moved to one sans-serif font, proper Bootstrap cards and buttons, headings above each section and no accent colour. I also dropped my Bash labs, because they were weekly exercises rather than a project. I built it mobile first with the Bootstrap grid, then adjusted it for bigger screens.</p>
+        <p>My wireframe shows how the layout changes between a phone and a desktop. On a phone the menu folds into a button, my photo moves above my name, and anything side by side stacks into one column.</p>
+        <a href="assets/img/process/wireframe.webp"><img class="doc-shot doc-shot-tall" src="assets/img/process/wireframe.webp" width="1400" height="3861" alt="Wireframe of the whole page on a phone and on a desktop, section by section from the navbar to the footer" loading="lazy"></a>
       </div>
     </section>
 
@@ -230,20 +234,29 @@
       <div class="container">
         <h2 class="chapter">Testing</h2>
         <h3>Responsive check</h3>
-        <p>Checked in Chrome DevTools at 390px (phone), 768px (tablet) and 1440px (desktop), and on my own phone.</p>
-        <!-- phone, tablet and desktop screenshots go here -->
+        <p>Checked in Chrome DevTools at 390px (phone), 768px (tablet) and 1440px (desktop), and on my own phone and iPad.</p>
+        <p>The top of the page on my phone, and on my iPad, where it switches to the desktop layout:</p>
+        <div class="doc-shots">
+          <img class="doc-shot doc-shot-phone" src="assets/img/testing/phone.webp" width="520" height="998" alt="The top of the portfolio on my phone: the menu button, my photo, my name, Cloud engineering, the intro line and the two buttons" loading="lazy">
+          <img class="doc-shot doc-shot-tablet" src="assets/img/testing/ipad.webp" width="1000" height="592" alt="The top of the portfolio on my iPad: the full menu across the top, my name and intro on the left and my photo on the right" loading="lazy">
+        </div>
 
         <h3>Quality checks</h3>
         <ul>
           <li>No horizontal scrolling at 390px, and in landscape (844 × 390): Pass. The page is never wider than the screen</li>
-          <li>Keyboard only (Tab, Shift+Tab, Enter, Esc): <!-- keyboard test result --></li>
+          <li>Keyboard only (Tab, Shift+Tab, Enter, Esc): Pass. Tabbing through the page puts a clear outline on each link and button, and pressing Enter on the empty form shows the errors and moves the cursor to the first field</li>
           <li>Colour contrast: Pass. Every text colour meets WCAG AA, checked with the WebAIM Contrast Checker</li>
           <li>Reduced motion setting: Pass. Bootstrap's modal animation switches off</li>
           <li>Tap targets on a phone: Pass. Every link and button is at least 44px tall, including the contact links, filter buttons and footer links</li>
           <li>Every button and link works: Pass. Menu, year filter, contact pop-up, copy buttons and form all checked</li>
           <li>Favicon, page titles and descriptions: Pass. My initials as the tab icon, and both pages have their own title and meta description</li>
-          <li>Lighthouse (Performance / Accessibility / Best practices / SEO): <!-- Lighthouse scores from the live site --></li>
+          <li>Lighthouse on mobile (an emulated Moto G Power on slow 4G): Performance 96, Accessibility 100, Best Practices 100, SEO 100</li>
         </ul>
+        <p>The first Lighthouse run scored 67 for Performance. It showed that my headshot was far bigger than it's ever displayed, so a phone was downloading about 130KB for a 300px photo. I made three sizes of it (400, 600 and 800px) and let the browser pick the right one with <code>srcset</code>, and shrank the graduation photo too. The next run scored 96, and the photo loaded in 2.2 seconds instead of 4.4.</p>
+        <img class="doc-shot" src="assets/img/testing/lighthouse-mobile.webp" width="815" height="185" alt="Lighthouse mobile scores for the live site: Performance 96, Accessibility 100, Best Practices 100, SEO 100" loading="lazy">
+        <p>From the keyboard test, the outline on the About link after pressing Tab, and the form after pressing Enter with every field empty:</p>
+        <img class="doc-shot" src="assets/img/testing/keyboard-focus.webp" width="736" height="66" alt="The navbar with a visible focus outline around the About link" loading="lazy">
+        <img class="doc-shot" src="assets/img/testing/keyboard-form-errors.webp" width="1330" height="680" alt="The contact form showing an error message under every empty field, with the cursor in Your name" loading="lazy">
       </div>
     </section>
 
@@ -253,7 +266,7 @@
         <h2 class="chapter">Tools &amp; references</h2>
         <h3>Tools</h3>
         <ul>
-          <li>Pen and paper (wireframes)</li>
+          <li>Excalidraw (wireframe)</li>
           <li>Visual Studio Code, Git, GitHub, GitHub Pages</li>
           <li>Bootstrap 5.3.8, Google Fonts, GitHub REST API</li>
           <li>Chrome DevTools (device sizes), Lighthouse</li>

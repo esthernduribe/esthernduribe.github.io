@@ -17,11 +17,20 @@ const PROJECTS = [
     highlights: [
       'Encrypted private S3 storage, CloudTrail audit logging, a budget alarm, an IAM password policy and an account-wide S3 public access block',
       'Checkov scan: 81 checks passed, 0 failed. Prowler scan of the live account: fixed 8 findings and documented the rest',
-      'GitHub Actions runs format, validation and security checks on every pull request'
+      'GitHub Actions runs format, validation and security checks on every push to main and every pull request'
     ],
     stack: ['AWS', 'OpenTofu', 'GitHub Actions', 'Checkov', 'Prowler'],
     links: { github: 'https://github.com/esthernduribe/aws-eu-baseline' },
-    images: []
+    images: [
+      {
+        src: 'assets/img/projects/aws-actions.webp',
+        alt: 'GitHub Actions run for AWS EU Baseline with both checks passing: Format and validate, and Checkov security scan'
+      },
+      {
+        src: 'assets/img/projects/aws-readme.webp',
+        alt: "The project's README, with its table of modules: secure bucket, audit logging, account baseline and budget alarm"
+      }
+    ]
   },
 
   {
@@ -48,42 +57,20 @@ const PROJECTS = [
   },
 
   {
-    id: 'network-security-lab',
-    title: 'Virtual Network Security Lab',
-    year: '2026',
-    level: 'Year 4',
-    context: 'Private Cloud Architecture (Year 4, BSc Cloud Computing)',
-    summary: 'I set up a segmented virtual network in VirtualBox, with a pfSense firewall routing between a Kali Linux attacker and a Metasploitable 2 target.',
-    highlights: [
-      'Built and tested each machine, then wired them onto an isolated internal network',
-      'Ran penetration tests through the firewall and documented the build in a report and screencast'
-    ],
-    stack: ['VirtualBox', 'pfSense', 'Kali Linux', 'Metasploitable 2'],
-    links: {},
-    images: [
-      {
-        src: 'assets/img/projects/lab-nmap.webp',
-        alt: 'Nmap scan from Kali Linux finding the open services on the Metasploitable 2 target'
-      },
-      {
-        src: 'assets/img/projects/lab-pfsense.webp',
-        alt: 'pfSense firewall console running in VirtualBox'
-      }
-    ]
-  },
-
-  {
     id: 'storage-comparison',
     title: 'Private Cloud Storage: OpenFiler vs TrueNAS',
     year: '2026',
     level: 'Year 4',
     context: 'Private Cloud Architecture (Year 4, BSc Cloud Computing)',
-    summary: 'I deployed OpenFiler and TrueNAS side by side and compared which one suits which kind of private cloud.',
+    summary: 'I ran OpenFiler and TrueNAS as virtual machines on my college private cloud server and tested both from Windows and Linux, to recommend one for a software company.',
     highlights: [
-      'Set up and configured both platforms in a virtual lab',
-      'Compared features, setup effort and use cases in a report and screencast'
+      'Connected Windows and Ubuntu clients to both over SMB, NFS and iSCSI, with CHAP protecting the iSCSI disks',
+      'Over NFS, TrueNAS wrote at 53.8 MB/s and OpenFiler at under 1 MB/s on the same test',
+      'OpenFiler only supported SMB1, the protocol WannaCry exploited, while TrueNAS used SMB 3.1.1 and encrypted the data at rest',
+      'Recovered from a fake ransomware attack with a TrueNAS snapshot, and grew its storage from 4.36 to 8.72 GiB with no downtime',
+      'Recommended TrueNAS: faster, more secure and easier to run, at the cost of more RAM'
     ],
-    stack: ['TrueNAS', 'OpenFiler', 'VirtualBox'],
+    stack: ['Hyper-V', 'Windows Server 2022', 'TrueNAS SCALE', 'OpenFiler', 'Ubuntu'],
     links: {},
     images: [
       { src: 'assets/img/projects/truenas.webp', alt: 'TrueNAS dashboard in my virtual lab' },
