@@ -121,9 +121,10 @@ a:hover, a:active { color: var(--ink-hover); }
 
 .grade-card { height: 100%; padding: 1.25rem; }
 .grades-year { font-size: 1.05rem; margin-bottom: .6rem; }
-.grade-list { list-style: none; padding: 0; margin: 0; }
-.grade-list li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .3rem 0; }
-.grade-list li span:last-child { font-weight: 600; white-space: nowrap; }
+/* Bootstrap table, borderless so it reads like a simple list */
+.grade-table { --bs-table-bg: transparent; --bs-table-color: var(--ink); }
+.grade-table td { padding: .3rem 0; }
+.grade-table td:last-child { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 1.5rem; }
 
 
 /* ---------- 9. Projects ---------- */
@@ -171,8 +172,9 @@ a:hover, a:active { color: var(--ink-hover); }
 
 
 /* ---------- 11. Skills, achievements and hobbies ---------- */
-.text-list { padding-left: 1.1rem; margin: 0; }
-.text-list li { margin-bottom: .6rem; max-width: 72ch; }
+/* Bootstrap list group with the borders taken off, so it reads as plain text */
+.plain-list { --bs-list-group-bg: transparent; --bs-list-group-color: var(--ink); --bs-list-group-border-width: 0; }
+.plain-list .list-group-item { padding: 0 0 .6rem; max-width: 72ch; }
 
 
 /* ---------- 12. Contact ---------- */
