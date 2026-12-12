@@ -1,54 +1,32 @@
 /*
-  style.css - my styles on top of Bootstrap 5.3
-  Bootstrap does the layout and the components, this file makes them look like me.
-
-  The idea: it should read like a well set CV, not a template.
-  - Most sections have the heading in a narrow column on the left and the content on
-    the right, like the headings down the side of a printed CV
-  - one serif (Newsreader) for headings, one sans (Plus Jakarta Sans) for everything else
-  - thin rules to separate things instead of boxes, shadows or coloured blocks
-  - red is only for links, focus and a couple of small details
-  - no decoration that doesn't do a job
+  style.css - my styles on top of Bootstrap 5.3.
+  One font (Plus Jakarta Sans), a warm neutral palette, and Bootstrap's
+  cards and buttons restyled to match.
 */
 
 /* ---------- 1. Colours and fonts ---------- */
 :root {
-  --paper: #FEFEFA;      /* Warm white background */
-  --stone: #ECE6DD;      /* The contact section, so the end of the page feels different */
-  --ink: #1C1714;        /* Brown-black text, ties in with the chocolate dark mode: 17.6:1 on the background */
-  --muted: #6B6560;      /* Secondary text: 5.7:1 on the background, 4.6:1 on stone */
-  --red: #8E1B22;        /* Deep wine accent, used sparingly: 8.9:1 on the background */
+  --paper: #FEFEFA;      /* page background */
+  --surface: #FFFFFF;    /* cards */
+  --stone: #ECE6DD;      /* contact section and footer */
+  --ink: #1C1714;        /* brown-black text */
+  --ink-hover: #3D332D;
+  --muted: #6B6560;      /* secondary text */
   --line: rgba(28, 23, 20, .14);
+  --shadow: 0 1px 3px rgba(28, 23, 20, .06), 0 4px 14px rgba(28, 23, 20, .05);
 
-  --serif: "Newsreader", Georgia, serif;
-  --sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-  --radius: 3px;         /* A tiny rounding so corners aren't sharp, but nothing bubbly */
+  --font: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 0;           /* sharp corners on everything */
 
-  /* Point Bootstrap's own variables at my colours */
+  /* Bootstrap's own variables */
   --bs-body-bg: var(--paper);
   --bs-body-color: var(--ink);
-  --bs-body-font-family: var(--sans);
-  --bs-link-color-rgb: 142, 27, 34;
+  --bs-body-font-family: var(--font);
   --bs-border-color: var(--line);
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
 }
-
-/* Dark mode (only if the visitor turns it on with the switch).
-   A deep chocolate brown instead of black so it still feels warm.
-   The red would disappear on brown, so the accent swaps to mocha */
-[data-theme="dark"] {
-  --paper: #410200;      /* Dark chocolate background */
-  --stone: #4E0F08;      /* Slightly lighter brown for the contact section */
-  --ink: #FEFEFA;        /* Text: 16.8:1 on the background */
-  --muted: #D8C7B8;      /* Secondary text: 10.4:1 on the background, 9.2:1 on stone */
-  --red: #A48D78;        /* Mocha accent: 5.4:1 on the background, 4.8:1 on stone */
-  --line: rgba(254, 254, 250, .18);
-  --bs-link-color-rgb: 164, 141, 120;
-  color-scheme: dark;    /* Tells the browser to draw form bits (dropdown etc.) for a dark page */
-}
-/* Bootstrap draws these icons in black, so flip them to white in dark mode */
-[data-theme="dark"] .navbar-toggler-icon,
-[data-theme="dark"] .accordion-button::after,
-[data-theme="dark"] .btn-close { filter: invert(1) grayscale(1) brightness(2); }
 
 
 /* ---------- 2. Base ---------- */
@@ -56,17 +34,17 @@ html { scroll-padding-top: 76px; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 1rem;
   line-height: 1.65;
   overflow-x: clip;
 }
-h1, h2, h3, h4 { color: var(--ink); }
-p { max-width: 66ch; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 700; }
+p { max-width: 68ch; }
 img { max-width: 100%; height: auto; }
-a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--red); }
-a:hover { color: var(--red); }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover, a:active { color: var(--ink-hover); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 2000; background: var(--ink); color: var(--paper); padding: .5rem 1rem; }
 .skip-link:focus { top: 1rem; }
@@ -76,249 +54,145 @@ a:hover { color: var(--red); }
 }
 
 .text-muted-brand { color: var(--muted) !important; }
-.date-label { font-size: .9rem; color: var(--muted); margin-bottom: .2rem; }
-.mono-label { font-size: .85rem; color: var(--muted); }
 
 
 /* ---------- 3. Sections and headings ---------- */
-/* Sections are split by one thin rule. No alternating coloured stripes */
-.band { padding-block: clamp(3.5rem, 7vw, 5.5rem); border-top: 1px solid var(--line); }
+.band { padding-block: clamp(3rem, 6vw, 5rem); }
 .band--tint { background: var(--stone); }
 
-/* Section headings: medium serif, sitting in the left column on big screens */
-.section-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: -.01em;
-  margin-bottom: 1.5rem;
-}
-@media (min-width: 992px) {
-  /* Keeps the heading in view while you read that section */
-  .section-rail { position: sticky; top: 96px; }
-}
-.section-intro { color: var(--muted); max-width: 52ch; }
-
-.sub-title { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin-bottom: .8rem; }
-.lead-text { font-family: var(--serif); font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.3; }
+.section-title { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.15; letter-spacing: -.01em; margin-bottom: .5rem; }
+.sub-title { font-size: 1.25rem; line-height: 1.3; margin-bottom: .75rem; }
+.lead-text { font-size: 1.2rem; font-weight: 500; line-height: 1.5; }
 
 
-/* ---------- 4. Buttons (Bootstrap .btn, restyled) ---------- */
+/* ---------- 4. Buttons ---------- */
 .btn-brand, .btn-outline-brand {
-  font-family: var(--sans);
   font-size: .95rem;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius);
   border: 1px solid var(--ink);
-  padding: .65rem 1.2rem;
+  padding: .65rem 1.25rem;
 }
 .btn-brand { background: var(--ink); color: var(--paper); }
-.btn-brand:hover, .btn-brand:focus-visible { background: var(--red); border-color: var(--red); color: var(--paper); }
+.btn-brand:hover, .btn-brand:focus-visible { background: var(--ink-hover); border-color: var(--ink-hover); color: var(--paper); }
 .btn-outline-brand { background: transparent; color: var(--ink); }
 .btn-outline-brand:hover, .btn-outline-brand:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn-sm.btn-brand, .btn-sm.btn-outline-brand { font-size: .875rem; padding: .4rem .85rem; }
-
-/* "View project" buttons look like links, because they're a small action inside a card */
-.link-arrow {
-  align-self: flex-start;
-  background: none; border: 0; padding: .5rem 0; min-height: 44px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; text-decoration-thickness: 1px;
-}
-.link-arrow:hover { color: var(--red); }
+.btn-sm.btn-brand, .btn-sm.btn-outline-brand { font-size: .875rem; padding: .45rem .9rem; }
 
 
-/* ---------- 5. Navbar (Bootstrap navbar + scrollspy) ---------- */
-/* Name on the left, links on the right: the layout people already expect */
-.site-nav { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: .7rem; }
-.site-nav .navbar-brand { font-family: var(--serif); font-size: 1.4rem; color: var(--ink); }
-.site-nav .nav-link { color: var(--ink); font-size: .95rem; padding-inline: .75rem !important; }
-.site-nav .nav-link:hover { color: var(--red); }
-/* Scrollspy adds .active to the section you're on: underline it */
-.site-nav .nav-link.active { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 6px; }
+/* ---------- 5. Navbar ---------- */
+.site-nav { background: var(--paper); box-shadow: var(--shadow); padding-block: .6rem; }
+.site-nav .navbar-brand { font-weight: 700; font-size: 1.2rem; color: var(--ink); }
+.site-nav .nav-link { color: var(--muted); font-size: .95rem; font-weight: 500; padding-inline: .75rem !important; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus { color: var(--ink); }
+/* scrollspy adds .active */
+.site-nav .nav-link.active { color: var(--ink); font-weight: 700; }
 .site-nav .navbar-toggler { border: 1px solid var(--line); border-radius: var(--radius); }
 
-/* Light / dark switch: just words, so it's obvious what it does */
-.theme-toggle {
-  background: none; border: 0; padding: .5rem .75rem; min-height: 44px;
-  font-size: .95rem; color: var(--muted);
-}
-.theme-toggle:hover { color: var(--ink); }
 
 
 /* ---------- 6. Hero ---------- */
-/* Two columns on the Bootstrap grid: text left, photo right (photo first on phones) */
 .hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
-.hero-title { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 7.5vw, 6rem); line-height: .95; letter-spacing: -.02em; margin: 0 0 .5rem; }
-.hero-role { font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.1; color: var(--red); margin-bottom: 1.5rem; }
-.hero-intro { font-size: 1.15rem; max-width: 40ch; margin-bottom: 0; }
-.hero-photo { display: block; width: 100%; max-width: 420px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.hero-title { font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 .4rem; }
+.hero-role { font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; color: var(--ink); margin-bottom: 1.25rem; }
+.hero-intro { font-size: 1.1rem; max-width: 42ch; margin-bottom: 0; color: var(--muted); }
+.hero-photo { display: block; width: 100%; max-width: 400px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
 
 @media (max-width: 991.98px) { .hero-photo { max-width: 300px; margin-left: 0; } }
 
 
-/* ---------- 7. Cards (Bootstrap .card, restyled) ---------- */
+/* ---------- 7. Cards ---------- */
 .card {
-  --bs-card-bg: transparent;
+  --bs-card-bg: var(--surface);
   --bs-card-color: var(--ink);
   --bs-card-border-radius: var(--radius);
   --bs-card-inner-border-radius: var(--radius);
-  --bs-card-border-width: 1px;
   --bs-card-border-color: var(--line);
-  --bs-card-spacer-y: 0;
-  --bs-card-spacer-x: 0;
 }
-.card-title { font-family: var(--serif); font-weight: 400; color: inherit; }
+.card-title { color: inherit; }
 
 
 /* ---------- 8. Education ---------- */
-.edu-card .card-body { padding: 1.4rem; }
-.edu-card h3 { font-size: 1.6rem; line-height: 1.15; margin: .1rem 0 .4rem; }
-.edu-card--feature .card-body { padding: clamp(1.4rem, 3vw, 2rem); }
-.edu-card--feature h3 { font-size: clamp(1.9rem, 3.2vw, 2.4rem); }
-.award { font-family: var(--serif); font-size: 1.35rem; color: var(--red); }
-.edu-highlights { list-style: none; padding: 0; margin: 0; }
-.edu-highlights li { display: flex; gap: .9rem; align-items: baseline; padding: .55rem 0; border-top: 1px solid var(--line); }
-.edu-highlights span { flex: none; white-space: nowrap; font-weight: 600; min-width: 2.2ch; }
+.edu-entry { margin-bottom: 2rem; }
+.edu-entry:last-child { margin-bottom: 0; }
+.edu-entry h3 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .2rem; }
+.edu-meta { margin-bottom: .75rem; }
+.grad-photo { display: block; width: 100%; max-width: 280px; margin-top: 1rem; }
 
-.grad-photo { margin: 0; }
-.grad-photo img { display: block; width: 100%; border-radius: var(--radius); }
-.grad-photo figcaption, .job-photo figcaption, .modal-shot figcaption { font-size: .85rem; color: var(--muted); padding-top: .5rem; }
-
-.chart-box { position: relative; height: 240px; }
-
-/* Bootstrap accordion + table, restyled */
-.brand-accordion, .case-accordion {
-  --bs-accordion-bg: transparent;
-  --bs-accordion-color: var(--ink);
-  --bs-accordion-border-color: var(--line);
-  --bs-accordion-border-radius: var(--radius);
-  --bs-accordion-inner-border-radius: var(--radius);
-  --bs-accordion-active-bg: transparent;
-  --bs-accordion-active-color: var(--ink);
-  --bs-accordion-btn-focus-box-shadow: 0 0 0 2px var(--red);
-}
-.brand-accordion .accordion-button, .case-accordion .accordion-button { font-weight: 500; color: var(--ink); background-color: transparent; }
-.brand-table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-hover-bg: var(--stone); --bs-table-hover-color: var(--ink); --bs-table-border-color: var(--line); margin: 0; }
-.brand-table th { font-size: .85rem; font-weight: 500; color: var(--muted); }
-.brand-table td:last-child, .brand-table th:last-child { text-align: right; white-space: nowrap; }
-.grade-pill { font-size: .95rem; }
-.grade-pill.is-top { font-weight: 700; }
+.grade-card { height: 100%; padding: 1.25rem; }
+.grades-year { font-size: 1.05rem; margin-bottom: .6rem; }
+.grade-list { list-style: none; padding: 0; margin: 0; }
+.grade-list li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .3rem 0; }
+.grade-list li span:last-child { font-weight: 600; white-space: nowrap; }
 
 
 /* ---------- 9. Projects ---------- */
-.project-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; }
-.filter-group { display: flex; flex-wrap: wrap; gap: .4rem; }
-.filter-btn { min-height: 40px; padding: .35rem .9rem; font-size: .9rem; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
+.project-tools { margin-bottom: .75rem; }
+.filter-group { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filter-btn { padding: .4rem 1rem; font-size: .9rem; font-weight: 500; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
 .filter-btn:hover { border-color: var(--ink); }
 .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.search-wrap { flex: 1 1 240px; max-width: 320px; }
-.brand-input { min-height: 44px; font-size: 1rem; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
-.brand-input:focus { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 2px var(--red); }
+.brand-input { min-height: 44px; font-size: 1rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
+.brand-input:focus { background: var(--surface); color: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 2px var(--line); }
 .brand-input::placeholder { color: var(--muted); }
-.form-select.brand-input { background-color: transparent; }
 .count-text { font-size: .9rem; color: var(--muted); }
 
-.project-card { height: 100%; }
-.project-card .card-body { display: flex; flex-direction: column; padding: 1.25rem; }
-.project-card .card-text { flex-grow: 1; }
-.project-card h3 { font-size: 1.5rem; line-height: 1.15; margin: .3rem 0 .5rem; }
-.project-card .card-img-top { border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #fff; }
-.project-meta { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; color: var(--muted); }
+.project-group { margin-top: 2.5rem; }
+.group-title { font-size: 1.4rem; padding-bottom: .5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--ink); }
+.project-title { font-size: 1.3rem; line-height: 1.3; margin: 0 0 .2rem; }
+.project-shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1.25rem 0; }
+@media (min-width: 768px) { .project-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.project-shots img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 
-/* When there's no screenshot, show the main tool's name on a plain panel instead */
-.card-cover { aspect-ratio: 16 / 10; display: flex; align-items: flex-end; padding: 1rem 1.2rem; background: var(--stone); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
-.card-cover span { font-family: var(--serif); font-size: 2.4rem; line-height: 1; }
+.github-block { margin-top: 3.5rem; }
+.repo-card { display: block; height: 100%; padding: 1rem 1.15rem; color: var(--ink); text-decoration: none; }
+.repo-card:hover { color: var(--ink); border-color: var(--ink); }
+.repo-card strong { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.repo-meta { display: block; font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+.repo-card p { font-size: .9rem; margin: 0; color: var(--muted); }
 
-/* The featured project: full width, text left, the three results right */
-.project-card--featured { padding: clamp(1.4rem, 3vw, 2.25rem); }
-.project-card--featured h3 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
-.featured-label { font-size: .9rem; font-weight: 600; color: var(--red); margin: .4rem 0 0; }
-.figure-list { margin: 0; }
-.figure-list > div { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--line); padding: .7rem 0; }
-.figure-list > div:last-child { border-bottom: 1px solid var(--line); }
-.figure-list dt { flex: 0 0 4.5rem; font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
-.figure-list dd { margin: 0; }
-
-/* Tools listed as plain text with commas */
-.tag-list, .tool-tags { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: .3rem 0 .9rem; }
-.tag-list li, .tool-tags li { font-size: .85rem; color: var(--muted); }
-.tag-list li:not(:last-child)::after, .tool-tags li:not(:last-child)::after { content: ","; }
-
-.empty-state { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2rem 0; }
-
-.github-block { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.repo-list { list-style: none; padding: 0; margin: 0; }
-.repo-card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .8rem 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.repo-card:hover strong { color: var(--red); }
-.repo-card strong { font-weight: 600; overflow-wrap: anywhere; }
-.repo-card p { flex-basis: 100%; font-size: .9rem; margin: 0; color: var(--muted); }
-
-/* Project modal (Bootstrap modal, restyled) */
+/* Contact modal */
 .brand-modal { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
 .brand-modal .modal-header { border-bottom: 1px solid var(--line); }
-.brand-modal .modal-title { font-family: var(--serif); font-weight: 400; font-size: 2rem; }
-.modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-.modal-shot { margin: 0; }
-.modal-shot img { display: block; width: 100%; max-height: 420px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
-.role-line strong { font-weight: 600; margin-right: .4rem; }
+.brand-modal .modal-title { font-weight: 700; font-size: 1.5rem; }
 
 
 /* ---------- 10. Experience ---------- */
-/* Each job is a row: dates on the left, the details on the right, like a CV */
-.job { padding-bottom: 2.75rem; margin-bottom: 2.75rem; border-bottom: 1px solid var(--line); }
-.job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-.job h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.1; margin: 0 0 .2rem; }
-.job-company { font-weight: 600; margin-bottom: .6rem; }
-.job-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0 .5rem; }
-.job-photo { margin: 0; }
-.job-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0; }
-.stat { border-top: 1px solid var(--ink); padding-top: .6rem; }
-.stat-value { font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; }
-.stat-label { font-size: .9rem; color: var(--muted); }
+.job { margin-bottom: 3rem; }
+.job:last-child { margin-bottom: 0; }
+.job h3 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .2rem; }
+.job-company { margin-bottom: .75rem; }
+.job-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.job-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .duties { padding-left: 1.1rem; }
-.duties li { margin-bottom: .45rem; max-width: 66ch; }
-.duties li::marker { color: var(--muted); }
+.duties li { margin-bottom: .45rem; max-width: 68ch; }
+.case-card { height: 100%; padding: 1.25rem; }
+.case-card h5 { font-size: 1.05rem; font-weight: 700; margin-bottom: .4rem; }
 
 
-/* ---------- 11. Skills ---------- */
-/* Bootstrap nav-pills, styled as simple text tabs with a line under the open one */
-.brand-pills { gap: 1.25rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.brand-pills .nav-link { min-height: 44px; padding: .5rem 0; border-radius: 0; color: var(--muted); background: transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.brand-pills .nav-link:hover { color: var(--ink); }
-.brand-pills .nav-link.active { background: transparent; color: var(--ink); border-bottom-color: var(--red); }
-.skill-tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); column-gap: 2rem; }
-.skill-tags span { padding: .55rem 0; border-bottom: 1px solid var(--line); }
-.brand-list { --bs-list-group-bg: transparent; --bs-list-group-color: var(--ink); --bs-list-group-border-color: var(--line); --bs-list-group-border-radius: var(--radius); }
-.brand-list .list-group-item { display: flex; flex-direction: column; gap: .1rem; padding: .8rem 1rem; }
-.brand-list .list-group-item > span { color: var(--muted); font-size: .95rem; }
-.brand-badge { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 500; margin-right: .3rem; cursor: help; }
+/* ---------- 11. Skills, achievements and hobbies ---------- */
+.text-list { padding-left: 1.1rem; margin: 0; }
+.text-list li { margin-bottom: .6rem; max-width: 72ch; }
 
 
 /* ---------- 12. Contact ---------- */
-.contact-list { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
-.contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
-.contact-list li:last-child { border-bottom: 1px solid var(--line); }
-.contact-label { width: 6rem; font-size: .9rem; color: var(--muted); }
-.contact-value { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
-.contact-form .form-label { font-weight: 500; }
-.req { color: var(--red); font-weight: 600; }
-.brand-alert { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: var(--radius); }
+.contact-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-bottom: .5rem; }
+.contact-value { overflow-wrap: anywhere; }
+.contact-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
+.contact-form .form-label { font-weight: 600; }
+.req { color: var(--bs-form-invalid-color); font-weight: 600; }
+.brand-alert { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
 .brand-toast { background: var(--ink); color: var(--paper); border: 0; border-radius: var(--radius); }
 
 
-/* ---------- 13. Hobbies ---------- */
-.hobby-list { display: grid; gap: 0 2.5rem; }
-@media (min-width: 768px) { .hobby-list { grid-template-columns: 1fr 1fr; } }
-.hobby { border-top: 1px solid var(--line); padding: 1rem 0 1.25rem; }
-.hobby h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; margin-bottom: .3rem; }
-.hobby p { margin: 0; color: var(--muted); }
+/* ---------- 13. Footer ---------- */
+.site-footer { padding: 1.5rem 0; font-size: .9rem; color: var(--muted); background: var(--stone); }
+.footer-link { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
 
 
-/* ---------- 14. Footer ---------- */
-.site-footer { padding: 2rem 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); }
-.footer-top { color: var(--ink); }
+/* ---------- 14. Tap targets ---------- */
+/* at least 44px tall so they're easy to hit on a phone */
+.contact-value[href], .brand-modal .modal-body a { display: inline-flex; align-items: center; min-height: 44px; }
+.filter-btn, .copy-btn, .site-nav .btn-sm, .site-nav .navbar-toggler, .skip-link { min-height: 44px; }
+.btn-close { width: 44px; height: 44px; padding: 0; background-size: 1rem; }

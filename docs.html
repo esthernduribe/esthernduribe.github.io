@@ -1,43 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio Documentation | Esther Nduribe</title>
+  <meta name="description" content="How Esther Nduribe built her Bootstrap 5 portfolio: components, JavaScript, design decisions, UX principles and testing.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <style>
-    /* Documentation page styles, using the same colours and fonts as the site */
-    .doc-cover { padding-block: clamp(4rem, 9vw, 7rem); border-bottom: 1px solid var(--line); }
-    .doc-cover h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1; margin: .5rem 0 0; }
-    .url-box { border: 1px solid var(--line); padding: 1.2rem 1.4rem; }
-    .url-box a { font-weight: 500; font-size: 1.1rem; overflow-wrap: anywhere; }
-    .chapter { margin: 0 0 1.5rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.6rem); line-height: 1.1; }
-    .doc-band { padding-block: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
-    .doc-band h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; margin-top: 2rem; }
+    /* Documentation page styles, using the same colours and font as the site */
+    .doc-cover { padding-block: clamp(3.5rem, 8vw, 6rem); }
+    .doc-cover h1 { font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.02em; margin: 0; }
+    .chapter { margin: 0 0 1.25rem; font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.15; }
+    .doc-band { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+    .doc-band h3 { font-weight: 700; font-size: 1.3rem; margin-top: 2rem; }
     .doc-band h3:first-child { margin-top: 0; }
-    .doc-band code { color: var(--red); font-size: .85em; }
-    .doc-table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); --bs-table-striped-bg: rgba(0,0,0,.025); --bs-table-striped-color: var(--ink); border: 1px solid var(--line); }
-    .doc-table th { font-weight: 500; font-size: .85rem; color: var(--muted); background: var(--stone); }
-    .who { font-size: .8rem; font-weight: 500; padding: .05rem .4rem; border: 1px solid var(--line); border-radius: 3px; white-space: nowrap; }
-    .who--bs { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .who--me { color: var(--red); border-color: var(--red); }
-    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-    .swatch { border: 1px solid var(--line); }
-    .swatch-chip { height: 90px; border-bottom: 1px solid var(--line); }
-    .swatch-info { padding: .7rem .8rem; font-size: .9rem; }
-    .swatch-info strong { display: block; font-weight: 500; }
-    .type-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; border-bottom: 1px solid var(--line); padding-block: 1.2rem; }
-    @media (min-width: 768px) { .type-row { grid-template-columns: 2fr 1fr; align-items: center; } }
-    .todo { border: 1px dashed var(--red); padding: 1rem 1.2rem; margin-block: 1rem; }
-    .todo::before { content: "To do (Esther)"; display: block; font-size: .85rem; font-weight: 600; color: var(--red); margin-bottom: .3rem; }
-    .doc-band ul li, .doc-band ol li { margin-bottom: .35rem; max-width: 72ch; }
+    .doc-band h4 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 .4rem; }
+    .doc-band code { font-family: inherit; font-size: inherit; font-style: italic; color: inherit; white-space: nowrap; }
+    .doc-band ul li, .doc-band ol li { margin-bottom: .5rem; max-width: 72ch; }
   </style>
 </head>
 <body>
@@ -56,25 +43,8 @@
     <!-- ===== COVER ===== -->
     <header class="doc-cover">
       <div class="container">
-        <p class="date-label">Data Visualisation CA 2, portfolio documentation</p>
         <h1>How I built my portfolio</h1>
-        <p class="lead-text mt-4">This page explains how I built my portfolio with Bootstrap 5, what my own JavaScript does, and why I designed it the way I did.</p>
-        <p class="mb-4">Esther Nduribe · BSc (Hons) Cloud Computing · TU Dublin · December 2026</p>
-
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="url-box h-100">
-              <p class="date-label mb-1">Live website (GitHub Pages)</p>
-              <a href="https://esthernduribe.github.io" target="_blank" rel="noopener">https://esthernduribe.github.io</a>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="url-box h-100">
-              <p class="date-label mb-1">Source code and commit history</p>
-              <a href="https://github.com/esthernduribe/esthernduribe.github.io" target="_blank" rel="noopener">github.com/esthernduribe/esthernduribe.github.io</a>
-            </div>
-          </div>
-        </div>
+        <p class="lead-text mt-4 mb-0">This page explains how I built my portfolio with Bootstrap 5, what my own JavaScript does, and why I designed it the way I did.</p>
       </div>
     </header>
 
@@ -83,30 +53,25 @@
       <div class="container">
         <h2 class="chapter">Overview</h2>
         <p>I wanted an online CV I'd actually send to employers. The people looking at it are recruiters and engineers hiring for graduate cloud roles, and they usually skim a portfolio in under a minute, often on their phone. So the page has to make it quick to see who I am, what I've built and how to contact me.</p>
-        <p>For the look, I wanted something calm and classy that lets my photos and projects stand out. I took inspiration from fashion sites like SKIMS and Brown Thomas, and from Amanda Schultz's student portfolio, which keeps things simple and personal. That's where the warm white, the two fonts and the single red accent came from.</p>
+        <p>For the look, I wanted something calm and classy that lets my photos and projects stand out. I took inspiration from fashion sites like SKIMS and Brown Thomas, and from Amanda Schultz's student portfolio, which keeps things simple and personal. That's where the warm white and stone colours came from.</p>
 
-        <h3>Against the brief</h3>
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">Requirement</th><th scope="col">How I met it</th></tr></thead>
-            <tbody>
-              <tr><td>Built with Bootstrap, no template</td><td>Bootstrap 5.3.8 from the official CDN, all layouts written by me. 16 Bootstrap components and utilities (see Bootstrap components).</td></tr>
-              <tr><td>At least 7 sections</td><td>8: Hero, About, Education, Projects, Experience, Skills and achievements, Contact, Hobbies, plus a footer.</td></tr>
-              <tr><td>Hero with photo, name, discipline</td><td>My photo beside my name, "Cloud engineering", a one-line intro and two buttons.</td></tr>
-              <tr><td>About me</td><td>A short bio in my own words.</td></tr>
-              <tr><td>Education and module grades</td><td>Three qualification cards, a grade trend chart, and every module grade in an accordion of tables.</td></tr>
-              <tr><td>2nd, 3rd and 4th year projects</td><td>9 projects: Year 2 (Latte Bar website, PIC clock), Year 3 (RFID monitor), Year 4 (security lab, storage comparison, H&amp;M dashboard, Bash labs, this portfolio) and my personal AWS EU Baseline. Every card shows which year it's from.</td></tr>
-              <tr><td>Work placement / experience</td><td>My six-month Eir Business (Eir Evo) placement as an IT Support Analyst, with stats, duties and four short case studies, plus Abtran. I list it by job title, the way it would appear on a CV.</td></tr>
-              <tr><td>Skills and achievements</td><td>Skills in tabs by area, achievements in a list group.</td></tr>
-              <tr><td>Detailed contact section</td><td>Email with copy button, LinkedIn, GitHub, location and a validated contact form.</td></tr>
-              <tr><td>Button that opens a contact modal</td><td>"Get in touch" in the navbar and hero opens a Bootstrap modal with my details.</td></tr>
-              <tr><td>Hobbies at the end</td><td>Last section: guitar, fashion, graphic design, Portuguese.</td></tr>
-              <tr><td>Two meaningful JavaScript features, one dynamic</td><td>8 features of my own (see My JavaScript). Projects, grades, experience and GitHub repositories are all generated dynamically.</td></tr>
-              <tr><td>Professional theme, nothing offensive</td><td>Calm warm white and stone palette with one small red accent, accessible contrast, factual copy.</td></tr>
-              <tr><td>Hosted</td><td>GitHub Pages: esthernduribe.github.io</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h3>What the brief asked for</h3>
+        <ul>
+          <li>Built with Bootstrap, no template: Bootstrap 5.3.8 from the official CDN, all layouts written by me. 11 Bootstrap components and utilities (see Bootstrap components).</li>
+          <li>At least 7 sections: 8 sections (Hero, About, Education, Projects, Experience, Skills and achievements, Contact, Hobbies), plus a footer.</li>
+          <li>Hero with photo, name, discipline: My photo beside my name, "Cloud engineering", a one-line intro and two buttons.</li>
+          <li>About me: A short bio in my own words.</li>
+          <li>Education and module grades: My three qualifications, newest first, with my graduation photo under the BTech, and every BTech module grade in a card for each year at the end of the section.</li>
+          <li>2nd, 3rd and 4th year projects: 8 projects. Year 2 (Latte Bar website, PIC clock), Year 3 (RFID monitor), Year 4 (security lab, storage comparison, H&amp;M dashboard, this portfolio) and my personal AWS EU Baseline, grouped under a heading for each year.</li>
+          <li>Work placement / experience: My six-month Eir Business (Eir Evo) placement as an IT Support Analyst, with my duties and four short examples, plus Abtran. I list it by job title, the way it would appear on a CV.</li>
+          <li>Skills and achievements: My skills grouped by area, then a short list of achievements.</li>
+          <li>Detailed contact section: Email (a tap opens your email app) with a copy button, LinkedIn, GitHub, location and a validated contact form.</li>
+          <li>Button that opens a contact modal: "Get in touch" in the navbar and hero opens a Bootstrap modal with my details.</li>
+          <li>Hobbies at the end: The last section covers guitar, fashion, graphic design and Portuguese.</li>
+          <li>Two meaningful JavaScript features, one dynamic: 6 features of my own (see My JavaScript). Projects, grades, experience and GitHub repositories are all generated dynamically.</li>
+          <li>Professional theme, nothing offensive: A calm warm white and stone palette, accessible contrast and factual copy.</li>
+          <li>Hosted: On GitHub Pages at <a href="https://esthernduribe.github.io" target="_blank" rel="noopener">esthernduribe.github.io</a>.</li>
+        </ul>
       </div>
     </section>
 
@@ -114,35 +79,19 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">Bootstrap components</h2>
-        <p>Bootstrap's CSS loads before my own stylesheet, so my styles can override it (the same order as Lab 1). I restyled components through Bootstrap's own CSS variables, for example <code>--bs-accordion-bg</code> and <code>--bs-card-border-radius</code>, so Bootstrap's behaviour and accessibility stay the same and only the look changes.</p>
-        <p><span class="who who--bs">Bootstrap</span> marks behaviour Bootstrap provides. <span class="who who--me">My code</span> marks what I wrote myself on top of it.</p>
+        <p>Bootstrap's CSS loads before my own stylesheet, so my styles can override it (the same order as Lab 1). I restyled the components through Bootstrap's own CSS variables, like <code>--bs-card-bg</code> and <code>--bs-border-radius</code>, so the behaviour and accessibility Bootstrap gives you stay the same and only the look changes. I used 11 components and utilities.</p>
 
-        <div class="table-responsive">
-          <table class="table table-striped doc-table align-middle">
-            <thead><tr><th scope="col">Component</th><th scope="col">Where</th><th scope="col">Who does what</th><th scope="col">Why (UX)</th></tr></thead>
-            <tbody>
-              <tr><td>Grid <code>container row col-*</code></td><td>Every section. The hero is <code>col-lg-7 | col-lg-5</code> with <code>order-*</code> so my photo comes first on phones</td><td><span class="who who--bs">Bootstrap</span> layout</td><td>Same content, laid out to fit each screen</td></tr>
-              <tr><td>Navbar + Collapse</td><td>Top of the page; folds into a menu button below 992px</td><td><span class="who who--bs">Bootstrap</span></td><td>Familiar pattern (isomorphic correspondence), saves space on phones</td></tr>
-              <tr><td>Scrollspy</td><td><code>data-bs-spy</code> on body marks the active link</td><td><span class="who who--bs">Bootstrap</span> adds <code>.active</code>, <span class="who who--me">My code</span> underlines it in red</td><td>Visibility of system status: users always know where they are</td></tr>
-              <tr><td>Buttons</td><td>Calls to action, filters, copy, form</td><td><span class="who who--bs">Bootstrap</span> <code>.btn</code>, restyled</td><td>Clear primary (solid) and secondary (outline) actions</td></tr>
-              <tr><td>Modal (x2)</td><td>Contact details; project details</td><td><span class="who who--bs">Bootstrap</span> opens/closes, traps focus, Esc to close. <span class="who who--me">My code</span> fills the project modal on <code>show.bs.modal</code></td><td>Progressive disclosure: details only when asked for</td></tr>
-              <tr><td>Card (with <code>card-img-top</code>)</td><td>Education, projects (with real photos and screenshots)</td><td><span class="who who--bs">Bootstrap</span> <code>.card</code>; <span class="who who--me">My code</span> generates the project cards</td><td>Consistent chunks that are easy to scan (similarity)</td></tr>
-              <tr><td>Accordion (x2)</td><td>Module grades; placement case studies</td><td><span class="who who--bs">Bootstrap</span> collapse; <span class="who who--me">My code</span> builds the grades accordion from data</td><td>Keeps long lists short until needed</td></tr>
-              <tr><td>Table <code>table-hover</code></td><td>Module grades inside the accordion</td><td><span class="who who--bs">Bootstrap</span> (as in Lab 4)</td><td>Hover highlights the row being read</td></tr>
-              <tr><td>Nav pills + Tabs</td><td>Skills by area</td><td><span class="who who--bs">Bootstrap</span> (as in Lab 4)</td><td>Fewer choices visible at once</td></tr>
-              <tr><td>List group</td><td>Achievements</td><td><span class="who who--bs">Bootstrap</span></td><td>Short, scannable facts</td></tr>
-              <tr><td>Badges + Tooltips</td><td>Certifications in progress</td><td><span class="who who--bs">Bootstrap</span>; <span class="who who--me">My code</span> switches tooltips on</td><td>Extra detail only when someone hovers (heuristic 10)</td></tr>
-              <tr><td>Toast</td><td>"Email copied" message</td><td><span class="who who--bs">Bootstrap</span> shows it; <span class="who who--me">My code</span> triggers it and sets the text</td><td>Confirms the action worked</td></tr>
-              <tr><td>Forms + validation styles</td><td>Contact form: inputs, select, textarea</td><td><span class="who who--bs">Bootstrap</span> <code>.was-validated</code> styles; <span class="who who--me">My code</span> checks the form and handles success</td><td>Errors shown next to the field, in plain language</td></tr>
-              <tr><td>Alert</td><td>Form success message</td><td><span class="who who--bs">Bootstrap</span> <code>.alert</code>, restyled</td><td>Success state that says what happens next</td></tr>
-              <tr><td>Close button</td><td>Both modals</td><td><span class="who who--bs">Bootstrap</span> <code>.btn-close</code></td><td>User control and freedom</td></tr>
-              <tr><td>Utilities</td><td><code>d-flex gap-3 mt-4 order-lg-2 sticky-top visually-hidden d-none table-responsive</code></td><td><span class="who who--bs">Bootstrap</span></td><td>Consistent spacing; hidden text for screen readers</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h4>Layout</h4>
+        <p>The whole page sits on the grid (<code>container</code>, <code>row</code>, <code>col-*</code>). Each section has its heading on top and its content on the grid underneath, for example my contact details and the form side by side in <code>col-lg-5</code> and <code>col-lg-7</code>. In the hero, <code>order-*</code> puts my photo above my name on phones. The navbar uses <code>navbar-expand-lg</code>, so below 992px the links fold into a menu button. Scrollspy on the body marks the link for the section you're reading, and my CSS makes it bold. The Projects section is long, so I narrowed the area scrollspy watches to a strip under the navbar with <code>data-bs-root-margin</code>, otherwise it lit up the wrong link. Utilities like <code>d-flex</code>, <code>gap-3</code>, <code>sticky-top</code>, <code>visually-hidden</code> and <code>d-none</code> cover spacing and hidden text, so I didn't need my own CSS for those.</p>
+
+        <h4>Content</h4>
+        <p>Cards hold my BTech module grades (one card per year), my GitHub repositories, which my JavaScript builds from the GitHub API, and the four examples from my placement, so each one reads as its own short story.</p>
+
+        <h4>Actions and feedback</h4>
+        <p>Every action is a Bootstrap button, solid for the main one and outlined for the second. A modal with my contact details opens from both "Get in touch" buttons. Bootstrap handles opening it, closing it with Esc or the close button, and keeping keyboard focus inside. The contact form uses Bootstrap's validation styles to show errors under each field, an alert confirms the message is ready, and a toast confirms the email was copied.</p>
 
         <h3>A component I chose not to use</h3>
-        <p>We covered the <strong>carousel</strong> in Lab 2, but I left it out on purpose. A carousel hides most of its content behind arrows, so visitors have to remember to click through (against "recognition rather than recall"), and most people only see the first slide. On a CV, where every project matters, I show everything at once in a grid with a filter instead.</p>
+        <p>We covered the carousel in Lab 2, but I left it out on purpose. A carousel hides most of its content behind arrows, so visitors have to remember to click through (against "recognition rather than recall"), and most people only see the first slide. On a CV, where every project matters, I show everything at once in a grid with a filter instead.</p>
       </div>
     </section>
 
@@ -150,24 +99,27 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">My JavaScript</h2>
-        <p>All of this is in <code>js/main.js</code>, separate from Bootstrap's built-in behaviour. The site's content (projects, grades, experience) lives as data in <code>js/data.js</code>, and the page is built from it. To add a new project I only add one object to the data, and the card, filter and modal update automatically.</p>
+        <p>All of this is in <code>js/main.js</code>, on top of what Bootstrap does by itself. The content (projects, grades and experience) is stored as data in <code>js/data.js</code> and the page is built from it, so adding a project means adding one object, and it appears under the right year.</p>
 
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">#</th><th scope="col">Feature</th><th scope="col">How it works</th><th scope="col">Dynamic?</th><th scope="col">UX benefit</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td><strong>Project grid with filter and search</strong></td><td>Builds a card for each project in <code>PROJECTS</code>; category buttons and a live search re-render the grid; shows "showing X of 9"; an empty state with a reset button when nothing matches. Forgiving search: case-insensitive, every word just has to appear somewhere</td><td>Yes</td><td>Recruiters can find relevant work quickly, and an empty search always offers a way back</td></tr>
-              <tr><td>2</td><td><strong>Project details modal</strong></td><td>Listens for Bootstrap's <code>show.bs.modal</code> event, reads which button was clicked (<code>event.relatedTarget</code>) and fills the modal with that project's role, highlights, tools and links</td><td>Yes</td><td>One modal for every project; details only when someone asks for them</td></tr>
-              <tr><td>3</td><td><strong>Grades accordion and trend chart</strong></td><td>Builds the accordion and tables from <code>GRADES</code>; draws a Chart.js line chart of my average per year, redrawn in the right colours when the theme changes</td><td>Yes</td><td>Shows at a glance that my grades went up (a data visualisation choice)</td></tr>
-              <tr><td>4</td><td><strong>Experience with count-up stats</strong></td><td>Builds each job from <code>EXPERIENCE</code>; an <code>IntersectionObserver</code> notices when the stats scroll into view and counts them up from zero</td><td>Yes</td><td>Makes the key numbers stand out (focal point)</td></tr>
-              <tr><td>5</td><td><strong>Live GitHub repositories</strong></td><td>Calls the GitHub API with <code>fetch()</code> and shows my six latest repositories. Shows "Loading…" first, and a link to my GitHub instead if it can't connect</td><td>Yes, from an external API</td><td>Stays up to date by itself, with loading and error states (system status, error recovery)</td></tr>
-              <tr><td>6</td><td><strong>Light / dark theme</strong></td><td>The switch changes <code>data-theme</code> on the page, which swaps every colour variable at once; remembers the choice in <code>localStorage</code>; light is the default; applied before the page paints so there's no flash</td><td>No</td><td>User control, and some people find dark mode easier to read</td></tr>
-              <tr><td>7</td><td><strong>Copy email with toast</strong></td><td>Copies my email with the Clipboard API and confirms with a Bootstrap toast; if copying is blocked, the toast shows the address instead</td><td>No</td><td>Fewer steps to contact me, and clear feedback that it worked</td></tr>
-              <tr><td>8</td><td><strong>Contact form handling</strong></td><td>Stops the normal submit, checks fields with <code>checkValidity()</code>, focuses the first error, reads values with <code>FormData</code>, shows a success message, then opens the visitor's email app with the message ready</td><td>No</td><td>Error prevention and recovery, and the success message is honest about what happens next (nothing is sent until they press send)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small text-muted-brand">Any text from my data or from GitHub goes through a small <code>esc()</code> function before it's added to the page, so it can't break the HTML or run as code.</p>
+        <h4>1. Projects grouped by year, with a year filter (dynamic)</h4>
+        <p>Builds each project from <code>PROJECTS</code> in the same layout as a job in Experience: title, module and year, a short summary, screenshots, what I did and the tools. Projects are grouped under Year 4, Year 3, Year 2 and Personal, and there's a button for Personal and each year, with All at the end. Clicking one rebuilds the list with just that year and says how many match ("Showing 2 of 8 projects"). There's only a button for a year that has a project in it, so a filter never comes back empty. This lets my lecturer or a recruiter jump straight to one year's work.</p>
+
+        <h4>2. Module grades (dynamic)</h4>
+        <p>Builds a card for each year of my BTech from <code>GRADES</code>, newest year first, with each module on its own line and its grade beside it. The cards sit at the end of Education, after all three qualifications.</p>
+
+        <h4>3. Experience (dynamic)</h4>
+        <p>Builds each job from <code>EXPERIENCE</code>: the role, office photos, duties and, only for jobs that have them, a card for each example. Every job follows the same CV-style layout.</p>
+
+        <h4>4. Live GitHub repositories (dynamic, external API)</h4>
+        <p>Calls the GitHub API with <code>fetch()</code> on every page load and shows my six latest repositories as cards, so it keeps itself up to date. It shows "Loading repositories…" first, and if GitHub can't be reached it shows a link to my profile instead of an empty space.</p>
+
+        <h4>5. Copy email</h4>
+        <p>Copies my email with the Clipboard API and confirms it with a toast. If the browser blocks copying, the toast shows the address instead, so the visitor still gets it.</p>
+
+        <h4>6. Contact form</h4>
+        <p>Stops the normal submit, checks the fields with <code>checkValidity()</code> and moves focus to the first problem. Once it's valid it shows a short thank-you message and opens the visitor's email app with the message filled in, since there's no server behind the form.</p>
+
+        <p>Any text from my data or from GitHub goes through a small <code>esc()</code> function before it's added to the page, so it can't break the HTML or run as code.</p>
       </div>
     </section>
 
@@ -176,42 +128,25 @@
       <div class="container">
         <h2 class="chapter">Design system</h2>
         <h3>Colour</h3>
-        <p>Warm white and stone backgrounds, brown-black text, and one deep wine red that only appears in small places: link underlines, the active menu link, my role under my name, the open skills tab and the required-field asterisks. All colours are CSS variables, so the second theme (off by default) swaps them for a dark chocolate brown (#410200) instead of black, so it still feels warm. The red would get lost on brown, so in dark mode the accent becomes mocha (#A48D78). Every text pairing meets WCAG 2.2 AA (4.5:1 for normal text).</p>
-        <div class="swatches mb-4">
-          <div class="swatch"><div class="swatch-chip" style="background:#FEFEFA"></div><div class="swatch-info"><strong>Warm white</strong>#FEFEFA<br>background</div></div>
-          <div class="swatch"><div class="swatch-chip" style="background:#ECE6DD"></div><div class="swatch-info"><strong>Stone</strong>#ECE6DD<br>contact section</div></div>
-          <div class="swatch"><div class="swatch-chip" style="background:#1C1714"></div><div class="swatch-info"><strong>Brown-black</strong>#1C1714<br>text, buttons</div></div>
-          <div class="swatch"><div class="swatch-chip" style="background:#6B6560"></div><div class="swatch-info"><strong>Taupe</strong>#6B6560<br>secondary text</div></div>
-          <div class="swatch"><div class="swatch-chip" style="background:#8E1B22"></div><div class="swatch-info"><strong>Deep wine</strong>#8E1B22<br>accent only</div></div>
-        </div>
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">Pairing</th><th scope="col">Contrast</th><th scope="col">Result</th></tr></thead>
-            <tbody>
-              <tr><td>Brown-black on warm white</td><td>17.6 : 1</td><td>AAA</td></tr>
-              <tr><td>Taupe on warm white</td><td>5.7 : 1</td><td>AA</td></tr>
-              <tr><td>Taupe on stone</td><td>4.6 : 1</td><td>AA</td></tr>
-              <tr><td>Deep wine on warm white</td><td>8.9 : 1</td><td>AAA</td></tr>
-              <tr><td>Warm white on brown-black (buttons)</td><td>17.6 : 1</td><td>AAA</td></tr>
-              <tr><td>Dark theme: warm white on chocolate</td><td>16.8 : 1</td><td>AAA</td></tr>
-              <tr><td>Dark theme: light taupe on chocolate</td><td>10.4 : 1</td><td>AAA</td></tr>
-              <tr><td>Dark theme: mocha accent on chocolate</td><td>5.4 : 1</td><td>AA</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small text-muted-brand">Colour is never the only signal: active filters also fill in, required fields have an asterisk and a written note, and errors always have a message.</p>
+        <p>Warm white and stone backgrounds, white cards and brown-black text. I didn't use an accent colour: buttons and active states use the text colour, so my photos and project screenshots bring the colour. The only red is Bootstrap's own error colour, on the required-field asterisks and form errors. Every text pairing meets WCAG 2.2 AA (4.5:1 for normal text). I checked each ratio with the WebAIM Contrast Checker.</p>
+        <ul>
+          <li>Warm white (#FEFEFA): the page background</li>
+          <li>White (#FFFFFF): cards</li>
+          <li>Stone (#ECE6DD): the contact section and footer</li>
+          <li>Brown-black (#1C1714): text and buttons</li>
+          <li>Taupe (#6B6560): secondary text</li>
+        </ul>
+        <p>Colour is never the only signal: active filters also fill in, required fields have an asterisk and a written note, and errors always have a message.</p>
 
         <h3>Type</h3>
-        <p>Just two typefaces, both free on Google Fonts: a serif for headings and a warm sans for everything else. I avoided the fonts that show up on loads of templates (Inter, Roboto, Playfair).</p>
-        <div class="type-row"><span style="font-family:var(--serif);font-size:2.6rem;line-height:1">Newsreader</span><span>Section headings, my name, job and project titles, and the key numbers. It was made for reading on screens and it's easy on the eye at big sizes.</span></div>
-        <div class="type-row"><span style="font-size:1.5rem;font-weight:500">Plus Jakarta Sans</span><span>Body text at 16px, with lines kept under about 66 characters so they're easy to read. I liked that it's a bit rounder than most tech fonts. The menu, buttons and labels use normal sentence case.</span></div>
+        <p>One typeface, Plus Jakarta Sans, free on Google Fonts. Headings use the bold weight and body text the regular weight at 16px, with lines kept under about 68 characters so they're easy to read. I liked that it's a bit rounder than most tech fonts. The menu, buttons and labels use normal sentence case.</p>
 
         <h3>Layout</h3>
-        <p>On desktop, most sections have their heading in a narrow column on the left (Bootstrap <code>col-lg-3</code>) and the content on the right, a bit like the headings down the side of a printed CV. The heading stays in view while you scroll through that section. Education and Projects need the full width, so their heading goes on top with a one-line intro beside it. On phones everything stacks.</p>
-        <p>I didn't want every section to look the same, so each one is laid out around what's in it. Experience reads like a CV entry, Projects is a grid with a filter and one bigger featured project, Contact is a list of details and a form, and Hobbies is a short two-column list.</p>
-        <p>Sections, list items and facts are separated by thin 1px lines. I only used cards for things that stand on their own, like a project or a qualification. There are no shadows or gradients, and every corner has the same small 3px rounding. Only the contact section has a different background (stone), so the end of the page feels different.</p>
-        <p>The pictures are all real: my headshot, the Eir office, my graduation and screenshots of my projects. If a project has no picture yet, its card shows the main tool's name instead.</p>
-        <p>The only animation I wrote is the experience stats counting up when you scroll to them. Bootstrap's modals and accordions have their own small animations. All of it switches off if someone has "reduce motion" turned on.</p>
+        <p>Every section has its heading at the top and its content underneath, laid out on the Bootstrap grid. On phones everything stacks into one column.</p>
+        <p>I wanted it to read like a CV, so Education, Experience and Projects all use the same layout (a heading, one line with the place and dates, then the details), with Projects grouped by year. Contact has my details next to the form, and Skills, Achievements and Hobbies are short lists of plain text.</p>
+        <p>Cards have a white background and a light border, with no shadow. Every corner is square, on buttons, the year filter, form fields, cards and photos, so the whole page has the same sharp, clean edge. The contact section and the footer sit on stone, so the end of the page feels different.</p>
+        <p>The pictures are all real: my headshot, the Eir office, my graduation and screenshots of my projects.</p>
+        <p>I didn't write any animations of my own. Bootstrap's modal has its own small animation. All of it switches off if someone has "reduce motion" turned on.</p>
         <p>My name is top left and the menu is on the right because that's where people expect them (Jakob's Law). Clicking my name takes you back to the top.</p>
       </div>
     </section>
@@ -220,13 +155,10 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">Design process</h2>
-        <p>Before designing anything, I gathered all my content from my CVs, placement report, transcripts and old project reports, so the layout was built around real text and photos instead of placeholders.</p>
-        <p>Then I collected inspiration: fashion magazine pages in black, off-white and red, some bold neo-brutalist sites and luxury fashion sites. My first version was loud, with chunky condensed headlines, thick borders, hard shadows and a cut-out photo in front of my name. When I looked at it the way a recruiter would, it was too much and felt more like a magazine than a tech CV. So I simplified it. I kept the colours but made the red a small accent, switched to two quieter fonts, used a normal headshot instead of the cut-out and got rid of the dark sections.</p>
-        <p>After that I went through it again looking for anything that made it look like a template: italic accent words in the headings, tiny uppercase labels everywhere, huge headings with big gaps, boxes around everything, alternating coloured stripes, a tilted photo and numbered hobby cards. I took those out and moved to the CV-style layout described under Design system. I also cut repeated facts so each one only appears once.</p>
-        <p>I built it mobile first with the Bootstrap grid, then adjusted it for bigger screens, and tested it at phone, tablet and desktop sizes, with only the keyboard, and in both themes (see Testing and Usability testing).</p>
-
-        <div class="todo">Add photos of your paper wireframes (mobile and desktop) here. Save them as <code>assets/img/wireframe-mobile.jpg</code> and <code>assets/img/wireframe-desktop.jpg</code>, then replace this box with:
-          <code>&lt;img src="assets/img/wireframe-mobile.jpg" class="img-fluid" alt="Hand-drawn mobile wireframe"&gt;</code></div>
+        <p>I started by gathering all my content from my CVs, placement report, transcripts and old project reports, so I was designing around real text and photos instead of placeholders. My first version was loud. I'd been looking at fashion magazines and some neo-brutalist sites, so it had chunky condensed headlines, thick borders, hard shadows and a cut-out photo of me in front of my name.</p>
+        <!-- screenshot of the first (loud) version could go here -->
+        <p>When I looked at it the way a recruiter would, it felt more like a magazine than a CV for a tech job, so I calmed it down and used a normal headshot instead of the cut-out. That second version still looked like a template to me: a serif for headings, thin lines between everything, small grey labels above titles and a red accent used only in tiny places. So I moved to one sans-serif font, proper Bootstrap cards and buttons, headings above each section and no accent colour. I also dropped my Bash labs, because they were weekly exercises rather than a project. I built it mobile first with the Bootstrap grid, then adjusted it for bigger screens.</p>
+        <!-- wireframe photos (mobile and desktop) go here -->
       </div>
     </section>
 
@@ -235,52 +167,44 @@
       <div class="container">
         <h2 class="chapter">UX principles applied</h2>
         <h3>Nielsen's 10 usability heuristics</h3>
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">Heuristic</th><th scope="col">Where you can see it</th></tr></thead>
-            <tbody>
-              <tr><td>1. Visibility of system status</td><td>Active menu link underlined as you scroll; "showing X of 9 projects"; "Loading repositories…"; toast after copying; success message after the form</td></tr>
-              <tr><td>2. Match with the real world</td><td>Plain labels ("View my work", "Get in touch", "Write the email"); dates written out in full ("Feb 2026 to Aug 2026")</td></tr>
-              <tr><td>3. User control and freedom</td><td>Modals close with ×, Esc or clicking outside; "Show all projects" resets filters; theme can be switched back any time</td></tr>
-              <tr><td>4. Consistency and standards</td><td>Logo goes to the top; one button style per job; every section heading in the same left column; navbar in the expected place</td></tr>
-              <tr><td>5. Error prevention</td><td>Email field type gives the right phone keyboard; dropdown instead of free text for the subject; minimum lengths set; required fields marked</td></tr>
-              <tr><td>6. Recognition rather than recall</td><td>All projects visible at once (no carousel); filter buttons always on screen; every project card says which year it's from</td></tr>
-              <tr><td>7. Flexibility and efficiency</td><td>Search for experienced users, filter buttons for browsing; copy-email shortcut; skip link for keyboard users; light and dark themes</td></tr>
-              <tr><td>8. Aesthetic and minimalist design</td><td>Two fonts (Newsreader and Plus Jakarta Sans), a calm palette with one accent, and long details tucked into accordions and modals</td></tr>
-              <tr><td>9. Recognise, diagnose, recover from errors</td><td>Form errors appear under the field in plain English ("Enter an email like name@company.com"), focus jumps to the first problem, nothing typed is lost; GitHub failure offers a direct link</td></tr>
-              <tr><td>10. Help and documentation</td><td>Tooltips on certification badges; helper text under the form button; this documentation page</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ol>
+          <li>Visibility of system status: the menu link for the current section turns bold as you scroll, the project count shows when filtering, "Loading repositories…" shows while GitHub loads, and a toast or message confirms copying and sending.</li>
+          <li>Match with the real world: plain labels ("View my work", "Get in touch", "Write the email") and dates written out ("Feb 2026 to Aug 2026").</li>
+          <li>User control and freedom: modals close with the close button, Esc or a click outside, and "All" resets the filter.</li>
+          <li>Consistency and standards: my name in the top left goes to the top, each kind of action has one button style, and every section starts with its heading at the top.</li>
+          <li>Error prevention: the email field brings up the right keyboard on phones, the subject is a dropdown rather than free text, and fields have minimum lengths and are marked as required.</li>
+          <li>Recognition rather than recall: all projects are visible at once (no carousel), the filter buttons are always on screen, and every project sits under its year.</li>
+          <li>Flexibility and efficiency: filters for browsing, a copy-email shortcut and a skip link for keyboard users.</li>
+          <li>Aesthetic and minimalist design: one font, a calm palette with no accent colour, and contact details kept in a modal for anyone who wants them quickly.</li>
+          <li>Help users recognise, diagnose and recover from errors: form errors appear under the field in plain English ("Enter an email like name@company.com"), focus jumps to the first problem and nothing typed is lost. If GitHub fails, there's a direct link instead.</li>
+          <li>Help and documentation: helper text under the form button explains what happens next, and this page explains how the site works.</li>
+        </ol>
 
         <h3>Gestalt laws</h3>
         <ul>
-          <li><strong>Focal point:</strong> My photo and name in the hero; the full-width featured project; the solid black primary buttons. Red is kept for a few accents so it still stands out when it appears.</li>
-          <li><strong>Similarity:</strong> All project cards share one style, all tags share one style, so visitors read them as one group.</li>
-          <li><strong>Proximity:</strong> Each project's title, summary, tools and link sit together inside its card; space separates sections.</li>
-          <li><strong>Figure/ground:</strong> Thin rules split the sections, and only the contact section sits on stone, so the end of the page reads as its own block.</li>
-          <li><strong>Continuity:</strong> Every section heading sits in the same left column, so the eye runs straight down the page.</li>
-          <li><strong>Common fate:</strong> When you pick a filter, the matching project cards appear together as one set.</li>
-          <li><strong>Isomorphic correspondence:</strong> Buttons look like buttons (solid or outlined boxes), links are underlined, and skills are a plain list so nobody expects them to be clickable.</li>
-          <li><strong>Prägnanz:</strong> Simple rectangles and lines rather than detailed decoration.</li>
+          <li>Focal point: My photo and name in the hero, and the solid dark primary buttons.</li>
+          <li>Similarity: Projects and jobs share one layout, so visitors know how to read each one.</li>
+          <li>Proximity: Each project's title, module, summary and details sit together under its year, and space separates the projects and the sections.</li>
+          <li>Figure/ground: White cards and screenshots stand out from the warm white page, and the contact section and footer sit on stone, so the end of the page reads as its own block.</li>
+          <li>Continuity: Every section heading starts at the same left edge, so the eye runs straight down the page.</li>
+          <li>Isomorphic correspondence: Buttons look like buttons (solid or outlined boxes), links are underlined, and skills are plain text, so nobody expects them to be clickable.</li>
+          <li>Prägnanz: Simple square-cornered rectangles rather than detailed decoration.</li>
         </ul>
 
         <h3>UI design patterns</h3>
         <ul>
-          <li><strong>Clear primary actions:</strong> A solid button for the main action, an outlined button for the secondary one.</li>
-          <li><strong>Progressive disclosure:</strong> Modals, accordions and tabs reveal detail only when asked for.</li>
-          <li><strong>Forgiving format:</strong> Project search ignores case and word order.</li>
-          <li><strong>Required field marker:</strong> Asterisks plus the line "Fields marked * are required".</li>
-          <li><strong>Hover controls:</strong> Links and filter buttons change on hover, but every action is a visible button so it also works on touch screens.</li>
-          <li>Not used, because a one-page CV doesn't need them: breadcrumbs, lazy registration, steps left, subscription plans.</li>
+          <li>Clear primary actions: A solid button for the main action, an outlined button for the secondary one.</li>
+          <li>Progressive disclosure: The contact modal shows my details only when someone asks for them.</li>
+          <li>Required field marker: Asterisks plus the line "Fields marked * are required".</li>
+          <li>Hover controls: Links and filter buttons change on hover, but every action is a visible button so it also works on touch screens.</li>
         </ul>
 
         <h3>Modern web UX</h3>
         <ul>
-          <li><strong>Responsive:</strong> Same functionality on every device, different presentation (filters wrap, menu collapses, hero stacks).</li>
-          <li><strong>Interaction methods:</strong> Nothing depends on hover; tap targets are at least 44px; everything works with the keyboard and has a visible red focus outline.</li>
-          <li><strong>Accessibility (WCAG POUR):</strong> Alt text on images, decorative elements hidden from screen readers, real <code>h1</code> for my name, labelled form fields, live regions for the project count and form result, contrast as shown in Design system.</li>
-          <li><strong>States:</strong> Loading (GitHub), error (GitHub fallback, form errors), success (toast, form message), empty (no matching projects).</li>
+          <li>Responsive: Same functionality on every device, different presentation (filters wrap, menu collapses, hero stacks).</li>
+          <li>Interaction methods: Nothing depends on hover; tap targets are at least 44px; everything works with the keyboard and has a visible focus outline.</li>
+          <li>Accessibility (WCAG POUR): Alt text on images, a real <code>h1</code> for my name, labelled form fields, live regions for the project count and form result, and text colours that all meet WCAG AA contrast.</li>
+          <li>States: Loading (GitHub), error (GitHub fallback, form errors), success (toast, form message).</li>
         </ul>
       </div>
     </section>
@@ -291,23 +215,21 @@
         <h2 class="chapter">Testing</h2>
         <h3>Responsive check</h3>
         <p>Checked in Chrome DevTools at 390px (phone), 768px (tablet) and 1440px (desktop), and on my own phone.</p>
-        <div class="todo">Add three screenshots of the live site: phone, tablet and desktop. Save them in <code>assets/img/</code> and swap this box for an <code>.shot-grid</code> of three <code>&lt;img class="img-fluid"&gt;</code> tags with alt text.</div>
+        <!-- phone, tablet and desktop screenshots go here -->
 
         <h3>Quality checks</h3>
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
-            <tbody>
-              <tr><td>No horizontal scrolling at 390px</td><td><span class="todo d-inline-block m-0 p-1">add result</span></td></tr>
-                            <tr><td>Keyboard only (Tab, Shift+Tab, Enter, Esc)</td><td><span class="todo d-inline-block m-0 p-1">add result</span></td></tr>
-              <tr><td>Light and dark theme contrast</td><td>Pass (see the contrast table under Design system)</td></tr>
-              <tr><td>Reduced motion setting</td><td><span class="todo d-inline-block m-0 p-1">add result</span></td></tr>
-              <tr><td>Lighthouse (Performance / Accessibility / Best practices / SEO)</td><td><span class="todo d-inline-block m-0 p-1">add your scores</span></td></tr>
-              <tr><td>W3C HTML validator</td><td><span class="todo d-inline-block m-0 p-1">add result</span></td></tr>
-              <tr><td>W3C CSS validator</td><td><span class="todo d-inline-block m-0 p-1">add result</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ul>
+          <li>No horizontal scrolling at 390px, and in landscape (844 × 390): Pass. The page is never wider than the screen</li>
+          <li>Keyboard only (Tab, Shift+Tab, Enter, Esc): <!-- keyboard test result --></li>
+          <li>Colour contrast: Pass. Every text colour meets WCAG AA, checked with the WebAIM Contrast Checker</li>
+          <li>Reduced motion setting: Pass. Bootstrap's modal animation switches off</li>
+          <li>Tap targets on a phone: Pass. Every link and button is at least 44px tall, including the contact links, filter buttons and footer links</li>
+          <li>Every button and link works: Pass. Menu, year filter, contact pop-up, copy buttons and form all checked</li>
+          <li>Favicon, page titles and descriptions: Pass. My initials as the tab icon, and both pages have their own title and meta description</li>
+          <li>Lighthouse (Performance / Accessibility / Best practices / SEO): <!-- Lighthouse scores from the live site --></li>
+          <li>W3C HTML validator: <!-- HTML validator result --></li>
+          <li>W3C CSS validator: <!-- CSS validator result --></li>
+        </ul>
       </div>
     </section>
 
@@ -315,23 +237,14 @@
     <section class="doc-band">
       <div class="container">
         <h2 class="chapter">Usability testing</h2>
-                <p>I followed the UX evaluation process from class (identify, investigate, redesign, test). The plan is for three people to each do three tasks on the live site while I watch without helping.</p>
+        <p>I'm following the UX evaluation process from class (identify, investigate, redesign, test). Three people each do the three tasks below on the live site while I watch without helping. I note whether they finish, how long it takes and where they hesitate, then fix the biggest problem and test it again.</p>
         <ol>
           <li>Find Esther's AWS project and say what it does.</li>
           <li>Send Esther a message about a graduate role.</li>
-          <li>Switch the site to dark mode.</li>
+          <li>Copy Esther's email address.</li>
         </ol>
-        <div class="todo">Run the test with 3 people, then fill in this table with what actually happened: did they finish, how long it took, where they hesitated, anything they said. Then pick the most serious problem, explain which heuristic it breaks, describe the change you made, and whether it worked when you retested.</div>
-        <div class="table-responsive">
-          <table class="table doc-table align-middle">
-            <thead><tr><th scope="col">Task</th><th scope="col">Completed (of 3)</th><th scope="col">Average time</th><th scope="col">Where people hesitated</th></tr></thead>
-            <tbody>
-              <tr><td>1. Find an AWS project</td><td></td><td></td><td></td></tr>
-              <tr><td>2. Send a message</td><td></td><td></td><td></td></tr>
-              <tr><td>3. Switch to dark mode</td><td></td><td></td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <!-- results from the 3 testers go here: for each task, how many finished, average time and where people hesitated.
+             Then the main problem, which heuristic it breaks, the change I made and the retest -->
       </div>
     </section>
 
@@ -343,7 +256,7 @@
         <ul>
           <li>Pen and paper (wireframes)</li>
           <li>Visual Studio Code, Git, GitHub, GitHub Pages</li>
-          <li>Bootstrap 5.3.8, Chart.js 4.4.1, Google Fonts, GitHub REST API</li>
+          <li>Bootstrap 5.3.8, Google Fonts, GitHub REST API</li>
           <li>Chrome DevTools (device sizes), Lighthouse, W3C validators</li>
         </ul>
 
@@ -352,7 +265,7 @@
           <li>Bootstrap 5.3 documentation, getbootstrap.com/docs/5.3</li>
           <li>Nielsen, J. (1994) <em>10 Usability Heuristics for User Interface Design</em>, Nielsen Norman Group</li>
           <li>W3C (2023) <em>Web Content Accessibility Guidelines (WCAG) 2.2</em></li>
-          <li>Chart.js documentation, chartjs.org; GitHub REST API documentation, docs.github.com</li>
+          <li>GitHub REST API documentation, docs.github.com</li>
           <li>TU Dublin Data Visualisation lectures: Usability Principles and Web UX; Gestalt Laws and Visual Hierarchy; UI Design Patterns; Modern Web UX Design; UX Evaluation and Redesign; Bootstrap Labs 1 to 4</li>
         </ul>
       </div>
@@ -375,17 +288,10 @@
 
   <footer class="site-footer">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <p class="mb-0">Esther Nduribe, 2026. Documentation for Data Visualisation CA 2.</p>
-      <a href="index.html" class="footer-top">Back to the portfolio</a>
+      <p class="mb-0">© 2026 Esther Nduribe</p>
+      <a href="index.html" class="footer-link">Back to the portfolio</a>
     </div>
   </footer>
 
-  <script>
-    /* Use the same light/dark theme the visitor chose on the portfolio */
-    try {
-      const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) { /* Storage blocked: stay light */ }
-  </script>
 </body>
 </html>
